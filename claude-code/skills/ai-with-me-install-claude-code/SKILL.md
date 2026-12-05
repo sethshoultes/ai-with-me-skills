@@ -23,7 +23,7 @@ AI With Me is a WordPress plugin. Once connected, you can read the person's site
    claude mcp add --transport http ai-with-me https://example.com/wp-json/ai-with-me/v1/mcp
    ```
 
-4. Sign in. The person types `/mcp`, chooses `ai-with-me`, then "Authenticate". Their browser opens their own site: they sign in to WordPress if they are not already, check the app's name, and press Allow. You cannot do this step for them.
+4. Sign in. Run `claude mcp login ai-with-me`, or the person types `/mcp`, chooses `ai-with-me`, then "Authenticate". Their browser opens their own site: they sign in to WordPress if they are not already, check the app's name, and press Allow. You cannot do this step for them.
 5. When `/mcp` shows `ai-with-me` as connected, call `ai-with-me/site-info` and tell the person what you can now do on their site.
 
 To disconnect, run `claude mcp remove ai-with-me`, and the person can also disconnect the app in WordPress under Settings > AI connections.

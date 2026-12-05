@@ -24,7 +24,7 @@ AI With Me is a WordPress plugin. Once connected, you can read the person's site
    codex mcp login ai-with-me
    ```
 
-   The login opens the person's own site in their browser: they sign in to WordPress if they are not already, check the app's name, and press Allow. You cannot do this step for them.
+   `codex mcp add` starts the sign-in on its own when it sees the site asks for one; run `codex mcp login ai-with-me` if it did not, or to sign in again. Sign-in opens the person's own site in their browser: they sign in to WordPress if they are not already, check the app's name, and press Allow. You cannot do this step for them.
 4. Start a new Codex session, call `ai-with-me/site-info`, and tell the person what you can now do on their site.
 
 Codex has no one-click install link. The command in step 3 writes this to `~/.codex/config.toml`, which can also be added by hand:

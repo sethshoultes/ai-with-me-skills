@@ -9,7 +9,7 @@ Each folder holds one skill, in a `SKILL.md` with a name and a description:
 | Claude Code | `claude-code/` | `/plugin marketplace add sethshoultes/ai-with-me-skills`, then `/plugin install ai-with-me@ai-with-me` |
 | Claude (claude.ai, desktop) | `claude-ai/` | Download `ai-with-me-install-claude-ai.zip` from [ai-with-me.com/connect/](https://ai-with-me.com/connect/), then Customize > Skills, "+", "Upload a skill" |
 | ChatGPT | `chatgpt/` | Steps for adding a custom MCP server on the web |
-| Codex | `codex/` | Copy the `ai-with-me-install-codex` folder into your Codex skills folder |
+| Codex | `codex/` | Copy the `ai-with-me-install-codex` folder into `~/.codex/skills/` (or `$CODEX_HOME/skills/`) |
 | VS Code | `vscode/` | `code --add-mcp`, or a `.mcp.json` snippet |
 | Cursor | `cursor/` | Coming soon |
 | Muse | `muse/` | Coming soon |
