@@ -1,0 +1,33 @@
+# AI With Me skills
+
+Skills that connect an AI app to a WordPress site running [AI With Me](https://ai-with-me.com), in one step. Once connected, the app can read the site and leave draft posts. It never publishes: the person reviews each draft and publishes it in WordPress.
+
+Each folder holds one skill, in a `SKILL.md` with a name and a description:
+
+| App | Folder | How to install the skill |
+|---|---|---|
+| Claude Code | `claude-code/` | `/plugin marketplace add sethshoultes/ai-with-me-skills`, then `/plugin install ai-with-me@ai-with-me` |
+| Claude (claude.ai, desktop) | `claude-ai/` | Download `ai-with-me-install-claude-ai.zip` from [ai-with-me.com/connect/](https://ai-with-me.com/connect/), then Customize > Skills, "+", "Upload a skill" |
+| ChatGPT | `chatgpt/` | Steps for adding a custom MCP server on the web |
+| Codex | `codex/` | Copy the `ai-with-me-install-codex` folder into your Codex skills folder |
+| VS Code | `vscode/` | `code --add-mcp`, or a `.mcp.json` snippet |
+| Cursor | `cursor/` | Coming soon |
+| Muse | `muse/` | Coming soon |
+
+You need AI With Me active on a site with a public https address. Its connection address is in WordPress under Settings > AI connections, and ends in `/wp-json/ai-with-me/v1/mcp`.
+
+## How the skills are built
+
+Every `SKILL.md` ends with a block that `bin/build.py` writes. It holds `shared.md`, which covers drafts, refused tools and memory, and the tool list. The tool list is read from each plugin's tools file at the commit pinned in `sources.json`, so no tool name is typed by hand. To move to a new plugin release, change the pinned commit and run:
+
+```bash
+python3 bin/build.py          # rewrite the blocks
+python3 bin/build.py --check  # fails if a block is out of date; run it before every push
+python3 bin/build.py --dist   # dist/: each skill, a zip per skill, and the agent-skills index
+```
+
+`dist/index.json` is the [agent skills discovery](https://schemas.agentskills.io/discovery/0.2.0/schema.json) index. Each skill is served on ai-with-me.com, so every url in it is a path on that site.
+
+## License
+
+GPL-2.0-or-later, the same as AI With Me.

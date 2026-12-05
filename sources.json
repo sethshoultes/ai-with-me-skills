@@ -1,0 +1,17 @@
+{
+  "tools": [
+    {
+      "plugin": "AI With Me",
+      "repo": "sethshoultes/ai-with-me",
+      "ref": "b1c9094d24806c6660f15dbec227300d2f253e04",
+      "path": "tools/ai-with-me.tools.json"
+    },
+    {
+      "plugin": "AI With Me Memory",
+      "repo": "sethshoultes/ai-with-me-memory",
+      "ref": "940d3b63fb1f49dca8c10ec4b7ce5eb7cfe8315e",
+      "path": "tools/memory.tools.json",
+      "add_on": true
+    }
+  ]
+}

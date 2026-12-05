@@ -1,0 +1,9 @@
+{
+  "name": "ai-with-me",
+  "version": "0.1.0",
+  "description": "Connect Claude Code to a WordPress site running AI With Me, so it can read the site and leave drafts.",
+  "author": { "name": "Seth Shoultes", "url": "https://ai-with-me.com" },
+  "homepage": "https://ai-with-me.com/connect/",
+  "repository": "https://github.com/sethshoultes/ai-with-me-skills",
+  "license": "GPL-2.0-or-later"
+}

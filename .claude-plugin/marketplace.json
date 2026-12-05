@@ -1,0 +1,15 @@
+{
+  "name": "ai-with-me",
+  "description": "Skills that connect AI apps to a WordPress site running AI With Me.",
+  "owner": {
+    "name": "Seth Shoultes",
+    "url": "https://ai-with-me.com"
+  },
+  "plugins": [
+    {
+      "name": "ai-with-me",
+      "source": "./claude-code",
+      "description": "Connect Claude Code to a WordPress site running AI With Me, so it can read the site and leave drafts."
+    }
+  ]
+}
