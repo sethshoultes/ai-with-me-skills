@@ -14,7 +14,7 @@ Each folder holds one skill, in a `SKILL.md` with a name and a description:
 | Cursor | `cursor/` | Coming soon |
 | Muse | `muse/` | Coming soon |
 
-You need AI With Me active on a site with a public https address. Its connection address is in WordPress under Settings > AI connections, and ends in `/wp-json/ai-with-me/v1/mcp`.
+You need AI With Me active on a site with a public https address. Its connection address is in WordPress under AI With Me > Connect, and ends in `/wp-json/ai-with-me/v1/mcp`.
 
 ## How the skills are built
 
