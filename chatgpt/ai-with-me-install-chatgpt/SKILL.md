@@ -25,7 +25,8 @@ To stop, they disconnect the app in WordPress under Settings > AI connections.
 ## Once you are connected
 
 - Call `ai-with-me/site-info` first. It says who you are signed in as and which features the site owner has switched on. Use only the tools of those features.
-- **Nothing is ever published by you.** `ai-with-me/create-post` leaves a draft and returns an `edit_link` and a `preview_link`. Give the person both links. They read the draft and publish it themselves in WordPress. Never say a post is live.
+- **Drafts by default.** `ai-with-me/create-post` leaves a draft and returns an `edit_link` and a `preview_link`. Give the person both links. Never say a draft is live.
+- **Publishing only when the person switched it on for this app.** Only then are `ai-with-me/publish-post` and `ai-with-me/unpublish-post` among your tools. Publish or schedule only when the person asks you to, and only their own posts. Say what will go live before you call it. Each publish is listed in WordPress with an undo, but an undo cannot recall emails or feeds already sent. Report the status the tool returns: a draft that carries a future date is scheduled, not live.
 - `ai-with-me/update-post` and `ai-with-me/set-terms` replace what is there. Say what you will change before you call them.
 - An image added with `ai-with-me/add-image` is at a public address at once, even while its post is a draft. Say so before you add one.
 - **When a tool is refused**, tell the person the reason it gave, in plain words, and pass on any `edit_link` it returned. Do not retry the same call, and do not use another tool to get around it. A feature that is switched off is switched on by the site owner in WordPress, under Settings > AI connections.
@@ -33,7 +34,7 @@ To stop, they disconnect the app in WordPress under Settings > AI connections.
 
 ## The tools
 
-AI With Me, from [tools/ai-with-me.tools.json](https://github.com/sethshoultes/ai-with-me/blob/b1c9094d24806c6660f15dbec227300d2f253e04/tools/ai-with-me.tools.json):
+AI With Me, from [tools/ai-with-me.tools.json](https://github.com/sethshoultes/ai-with-me/blob/0e8360687749bec24bb56449902aa08e082459a4/tools/ai-with-me.tools.json):
 
 - `ai-with-me/site-info` (read feature, read only): Returns the site name, description, address, time zone, language, its categories, its 100 most used tags, who you are signed in as, and this plugin's version, feature contract version and switched-on features.
 - `ai-with-me/list-posts` (read feature, read only): Lists posts you may read, newest first, without their content.
@@ -42,6 +43,8 @@ AI With Me, from [tools/ai-with-me.tools.json](https://github.com/sethshoultes/a
 - `ai-with-me/update-post` (drafts feature): Replaces the title, content or excerpt of a draft or pending post you may edit.
 - `ai-with-me/set-terms` (terms feature): Replaces the categories and tags of a draft or pending post, by name.
 - `ai-with-me/add-image` (images feature): Adds one image (JPEG, PNG, GIF or WebP, at most 10 MB) to the Media Library, from a public https link to the image itself or as base64 with a filename.
+- `ai-with-me/publish-post` (publish feature): Publishes a draft or pending post by the person you sign in as, or with at (UTC, Y-m-d H:i:s, at least 2 minutes ahead) schedules it.
+- `ai-with-me/unpublish-post` (publish feature): Moves a live or scheduled post that this app published back to draft.
 
 AI With Me Memory (an add-on, only when it is installed), from [tools/memory.tools.json](https://github.com/sethshoultes/ai-with-me-memory/blob/940d3b63fb1f49dca8c10ec4b7ce5eb7cfe8315e/tools/memory.tools.json):
 
