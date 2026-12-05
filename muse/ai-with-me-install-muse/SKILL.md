@@ -11,7 +11,18 @@ AI With Me is a WordPress plugin. Once connected, Muse can read the person's sit
 
 The connection address is shown in WordPress under Settings > AI connections, on the "How to connect" line, and ends in `/wp-json/ai-with-me/v1/mcp`. The site needs a public https address.
 
-Meta says Muse supports custom connectors, and that the person can see their connectors in the Muse app settings. Our step-by-step for Muse is coming soon. We will add it once we have checked it against Meta's own help page, so the person does not have to guess.
+Add AI With Me in Muse on your computer, then use it anywhere:
+
+1. In the Muse app on a computer, ask Muse in a chat to add a connector from the connection address.
+2. Muse shows an "AI With Me" card. Press Connect.
+3. Sign in to WordPress if asked, and allow the connection.
+
+Once it is connected, it works in Muse on the phone too.
+
+## If something goes wrong
+
+- **Muse asks for a Client ID.** That is the "Add custom connector" sheet on the phone. It does not look the site up, so it cannot finish. Close it and add the connector from Muse on a computer, as above.
+- **Changing the address does not make a new connector.** Muse treats the same address with a slash at the end, or with something like `?rev=1` added, as the same connector. To start again, remove the connector in Muse's settings, disconnect it in WordPress under Settings > AI connections, then add it again from a computer.
 
 See Meta's announcement (https://about.fb.com/news/2026/09/introducing-muse-small-business/) and its help page on Connectors (https://www.meta.com/help/artificial-intelligence/1687253048996149/).
 
