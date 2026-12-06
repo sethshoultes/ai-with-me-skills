@@ -9,7 +9,7 @@ The person's AI With Me memory is shared by every AI app they connect, so a note
 
 ## When
 
-- Offer **once per conversation**, near its end, and only when something is worth keeping: a decision, a preference, or a fact the person will want again.
+- Offer **once per conversation, after the fourth reply**, and only when something is worth keeping: a decision, a preference, or a fact the person will want again.
 - If they say no, don't offer again in this conversation.
 - If nothing is worth keeping, don't offer at all.
 
@@ -18,8 +18,8 @@ The person's AI With Me memory is shared by every AI app they connect, so a note
 - One short note, in the person's own terms: what they decided, learned or prefer. Never a transcript.
 - **Never a secret:** no keys, tokens, passwords, codes, or addresses with credentials in them.
 - **Never tool output:** no command results, file contents or logs. Write the conclusion in plain words.
-- Two or three topics, as single lowercase words.
-- **Level:** Private unless the person says Public. Use only a level this app's connection holds. The server refuses any other.
+- **Topics:** two or three short labels that help the person find the note later.
+- **Level:** Private (only the apps you let see private notes), Public (every app you connect, never the internet) or Team (proposed to your site's team, waiting for an approver). Use Private unless the person says otherwise. Your connection holds only some of these: see which under "Your AI apps" in WordPress, or on your account page at ai-with-me.com.
 
 ## How to ask
 
@@ -34,7 +34,7 @@ Show the note exactly as it will be saved, then ask:
 - **No:** say nothing more about it.
 - **Never ask:** tell them to turn the memory-saver off with `/plugin`. Their saved notes stay where they are.
 
-If the AI With Me memory tools aren't connected here, say so in one line and don't try another way to save.
+**If no AI With Me memory save tool is listed here,** a yes gets exactly this, with no error and no retry: "Your AI With Me connection has no memory yet. Reconnect it and tick memory on the Allow screen." Don't try another way to save.
 
 <!-- ai-with-me:start (bin/build.py writes this block) -->
 ## Once you are connected

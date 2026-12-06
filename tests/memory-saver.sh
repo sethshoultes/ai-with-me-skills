@@ -31,6 +31,16 @@ stop e false >/dev/null
 # Stop: a missing or odd session id does nothing.
 [ -z "$(printf '{"hook_event_name":"Stop"}' | sh "$hooks/stop-offer.sh")" ] && ok "no session id: nothing" || bad "no session id: nothing"
 
+# The guard's matcher (from hooks.json) catches the save tool under every name it gets: the WordPress site's
+# (the MCP Adapter turns / into -) and the cloud's (Claude Code turns / into _), under any server name.
+matcher=$(sed -n 's/.*"matcher": "\(.*\)",*$/\1/p' "$root/claude-code-memory-saver/hooks/hooks.json")
+for n in mcp__ai-with-me__ai-with-me-memory-save mcp__ai-with-me__ai-with-me-memory_save mcp__my-site__ai-with-me-memory-save mcp__ai-with-me__save; do
+  printf '%s\n' "$n" | grep -Eq "$matcher" || bad "matcher catches $n"
+done
+for n in mcp__ai-with-me__ai-with-me-memory_recall mcp__github__save mcp__ai-with-me__ai-with-me-memory_forget Write; do
+  printf '%s\n' "$n" | grep -Eq "$matcher" && bad "matcher leaves $n alone"
+done
+ok "the matcher catches the save tool on a site and on the cloud, and nothing else"
 # Guard: a plain note is asked about, never allowed outright.
 case "$(guard 'Seth prefers drafts over publishing for new posts.')" in *'"permissionDecision":"ask"'*) ok "a plain note asks" ;; *) bad "a plain note asks" ;; esac
 # Guard: every listed prefix is refused.
