@@ -44,6 +44,16 @@ for s in 'a risk-free plan' 'the task-list app' 'devops_team notes' 'MASKIA test
   case "$(guard "$s")" in *'"permissionDecision":"ask"'*) ;; *) bad "ordinary word not refused: $s" ;; esac
 done
 ok "a prefix inside an ordinary word is not refused"
+# Guard: a prefix is matched literally, so "sl." or "ya29." never match "slow" or "ya290".
+for s in 'that was slow' 'the ya290 model' 'eye level'; do
+  case "$(guard "$s")" in *'"permissionDecision":"ask"'*) ;; *) bad "literal prefix only: $s" ;; esac
+done
+ok "prefixes are matched literally"
+# Guard: the cloud list's shapes.
+for s in 'api_key = abcdefghijklmnop1234' 'my token: Zm9vYmFyYmF6cXV4MTIzNDU2' 'see https://admin:hunter2@example.com/x'; do
+  case "$(guard "$s")" in *'"permissionDecision":"deny"'*) ;; *) bad "shape refused: $s" ;; esac
+done
+case "$(guard 'my secret: be kind to customers')" in *'"permissionDecision":"ask"'*) ok "KEY=value and URL credentials refused, a plain sentence is not" ;; *) bad "a plain secret: sentence asks" ;; esac
 # Guard: the patterns.
 for s in 'Authorization: Bearer abc' 'password=hunter2' 'Password: hunter2' 'blob Zm9vYmFyYmF6cXV4Zm9vYmFyYmF6cXV4Zm9vYmFyYmF6cXV4MTIz end'; do
   case "$(guard "$s")" in *'"permissionDecision":"deny"'*) ;; *) bad "pattern refused: $s" ;; esac
