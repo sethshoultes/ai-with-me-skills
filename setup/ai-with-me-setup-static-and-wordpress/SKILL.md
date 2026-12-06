@@ -15,7 +15,7 @@ Your job is to get both connected: their memory, once, and each site they build 
 
 Ask whether this app is already connected to `https://mcp.ai-with-me.com`. If you have the tool `ai-with-me-memory/recall` from that connection, it is: recall what you know about their sites, and tell them. If not, set it up first:
 
-1. **Connect this app** to `https://mcp.ai-with-me.com`, the way this app adds a custom connector. Each app's steps are at https://github.com/sethshoultes/ai-with-me-kb/blob/main/pages/connecting-each-app.md.
+1. **Connect this app** to `https://mcp.ai-with-me.com`, walking them through the way this app adds a custom connector. If you don't know this app's steps, read https://github.com/sethshoultes/ai-with-me-kb/blob/main/pages/connecting-each-app.md yourself and tell them each click; don't send them to read it.
 2. **Sign in** with their email and the 6-digit code from the email.
 3. **Choose where notes live.** The first time, the page says **Connect your notes repo**. They make a new **private** GitHub repository for notes only, with **no** README, license or .gitignore. Then they press **Install AI With Me on GitHub**, choose **Only select repositories**, pick that one repository, authorize, and press **Connect this repo**.
 4. **The Allow screen.** **Public** is ticked and **Private** isn't. Public means any of *their own* AI apps, never the internet. Tell them to tick the **same boxes for every app**, then press **Allow**.
