@@ -14,9 +14,9 @@ Go one step at a time. Say what they'll see before they click. Wait for them to 
 ## Part 1: the site
 
 1. **A GitHub account.** If they don't have one, they make one at https://github.com/signup. It's free.
-2. **A new repository.** A repository is a folder GitHub keeps for them, with a history of every change. On GitHub they press **+** at the top, then **New repository**. They give it a short name, like `my-site`, choose **Public**, and press **Create repository**. A free account needs a public repository for GitHub Pages.
+2. **A new repository.** A repository is a folder GitHub keeps for them, with a history of every change. On GitHub they press **+** at the top, then **New repository**. They give it a short name, like `my-site`, choose **Public**, and press **Create repository**. A free account needs a public repository for GitHub Pages. Public means anyone can see this page's files; that is what a website is.
 3. **The home page.** Ask what the site is about, then write a simple `index.html` for them: one page, plain HTML with its styles inside it, readable on a phone. On the new repository's page they press **creating a new file** (or **Add file**, then **Create new file**), type `index.html` as the name, paste your page, and press **Commit changes**.
-4. **Turn Jekyll off.** GitHub runs a tool called Jekyll on Pages sites, and it skips folders whose names start with a dot. They add one more file the same way, named `.nojekyll`, left empty, and commit it.
+4. **Turn Jekyll off.** GitHub runs a tool called Jekyll on Pages sites, and it skips folders whose names start with a dot. They add one more file the same way, named `.nojekyll`. GitHub won't commit an empty file (the Commit button stays grey), so they type one character in it, any letter, and commit it. What's inside doesn't matter; the name does.
 5. **Turn on GitHub Pages.** In the repository they press **Settings**, then **Pages** in the sidebar. Under **Build and deployment**, under **Source**, they choose **Deploy from a branch**. They pick the branch `main` and the folder `/ (root)`, and press **Save**.
 6. **Wait, then open it.** It can take up to 10 minutes. The address is `https://<their GitHub name>.github.io/<repository name>/`, all in lowercase, and the Pages screen shows it once it's live. Only say the site is live after they've opened it and seen their page.
 
@@ -26,7 +26,7 @@ To change the site later, they edit `index.html` on GitHub (the pencil icon) and
 
 Their notes need a home before any app connects. For someone already on GitHub, the simplest home is a second, **private** repository that holds only their notes.
 
-1. **Connect this app to AI With Me.** The address is `https://mcp.ai-with-me.com`. Add it the way this app adds a custom connector. For each app's steps, see https://github.com/sethshoultes/ai-with-me-kb/blob/main/pages/connecting-each-app.md, and use that address in place of a WordPress one.
+1. **Connect this app to AI With Me.** The address is `https://mcp.ai-with-me.com`. Walk them through adding it the way this app adds a custom connector. If you don't know this app's steps, read https://github.com/sethshoultes/ai-with-me-kb/blob/main/pages/connecting-each-app.md yourself and tell them each click; don't send them to read it. Use this address in place of a WordPress one.
 2. **Sign in.** The app opens AI With Me's page. They type their email, then the 6-digit code from the email. The code works for 10 minutes.
 3. **Choose where notes live.** The first time, the page says **Connect your notes repo**. They follow it:
    - On GitHub, make a new **private** repository for notes only, with **no** README, license or .gitignore.
