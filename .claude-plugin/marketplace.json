@@ -10,6 +10,11 @@
       "name": "ai-with-me",
       "source": "./claude-code",
       "description": "Connect Claude Code to a WordPress site running AI With Me, so it can read the site and leave drafts."
+    },
+    {
+      "name": "ai-with-me-memory-saver",
+      "source": "./claude-code-memory-saver",
+      "description": "Offers once per conversation to save a note to your AI With Me memory, and asks you before every memory save."
     }
   ]
 }
