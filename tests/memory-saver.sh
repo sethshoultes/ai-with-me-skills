@@ -49,6 +49,12 @@ for s in 'Authorization: Bearer abc' 'password=hunter2' 'Password: hunter2' 'blo
   case "$(guard "$s")" in *'"permissionDecision":"deny"'*) ;; *) bad "pattern refused: $s" ;; esac
 done
 ok "authorization, password and long runs are refused"
+# Guard: JSON escapes (a newline or tab in the note) don't hide a secret.
+for s in 'key:\nsk-abc123' 'first line\n\tghp_abc' 'password\t= hunter2'; do
+  case "$(guard "$s")" in *'"permissionDecision":"deny"'*) ;; *) bad "escaped secret refused: $s" ;; esac
+done
+case "$(guard 'a risk-free plan\nnext line')" in *'"permissionDecision":"ask"'*) ;; *) bad "an escaped newline alone is not a secret" ;; esac
+ok "a secret after an escaped newline or tab is refused, a plain multiline note is not"
 # Guard: the session id and tool name outside tool_input never trip it.
 case "$(printf '{"session_id":"sk-not-a-key-0000000000000000000000000000000000000000","tool_input":{"text":"likes tea"}}' | sh "$hooks/save-guard.sh")" in *'"ask"'*) ok "only tool_input is checked" ;; *) bad "only tool_input is checked" ;; esac
 
