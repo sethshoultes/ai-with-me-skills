@@ -26,7 +26,7 @@ Go one step at a time. Say what they'll see before they click. Wait for them to 
 
 Their notes need a home before any app connects. The simplest home is a **private** GitHub repository that holds only their notes, so they need a free GitHub account too: https://github.com/signup.
 
-1. **Connect this app to AI With Me.** The address is `https://mcp.ai-with-me.com`. Add it the way this app adds a custom connector. For each app's steps, see https://github.com/sethshoultes/ai-with-me-kb/blob/main/pages/connecting-each-app.md, and use that address in place of a WordPress one.
+1. **Connect this app to AI With Me.** The address is `https://mcp.ai-with-me.com`. Walk them through adding it the way this app adds a custom connector. If you don't know this app's steps, read https://github.com/sethshoultes/ai-with-me-kb/blob/main/pages/connecting-each-app.md yourself and tell them each click; don't send them to read it. Use this address in place of a WordPress one.
 2. **Sign in.** The app opens AI With Me's page. They type their email, then the 6-digit code from the email. The code works for 10 minutes.
 3. **Choose where notes live.** The first time, the page says **Connect your notes repo**. They follow it:
    - On GitHub, make a new **private** repository for notes only, with **no** README, license or .gitignore.
