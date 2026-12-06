@@ -14,6 +14,8 @@ Each folder holds one skill, in a `SKILL.md` with a name and a description:
 | Cursor | `cursor/` | Coming soon |
 | Muse | `muse/` | Coming soon |
 
+**The memory-saver (Claude Code).** A second plugin, `ai-with-me-memory-saver` in `claude-code-memory-saver/`. Install it with `/plugin install ai-with-me-memory-saver@ai-with-me`. While it's on, it offers once per conversation, after the fourth reply, to save one short note to your AI With Me memory. It shows the exact note first and asks you before every memory save, including ones you request. It refuses notes that look like they hold a secret. Turn it off with `/plugin`. Its hook tests run with `sh tests/memory-saver.sh`. Its secret list is a copy of the cloud's (`src/lib/secrets.ts`): `python3 tests/secret_prefixes_sync.py` fails when a prefix there is missing here.
+
 You need AI With Me active on a site with a public https address. Its connection address is in WordPress: open the AI With Me menu, pick the app under Connect an AI app, and press Copy address. It ends in `/wp-json/ai-with-me/v1/mcp`.
 
 ## How the skills are built

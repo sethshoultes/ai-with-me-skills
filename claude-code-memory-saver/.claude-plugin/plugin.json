@@ -1,0 +1,9 @@
+{
+  "name": "ai-with-me-memory-saver",
+  "version": "0.1.0",
+  "description": "While on, it offers once per conversation to save a note to your AI With Me memory, and asks you before every memory save, including ones you request. Turn it off with /plugin.",
+  "author": { "name": "Seth Shoultes", "url": "https://ai-with-me.com" },
+  "homepage": "https://ai-with-me.com/connect/",
+  "repository": "https://github.com/sethshoultes/ai-with-me-skills",
+  "license": "GPL-2.0-or-later"
+}
