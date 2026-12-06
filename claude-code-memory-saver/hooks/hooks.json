@@ -1,0 +1,14 @@
+{
+  "description": "AI With Me memory-saver: one offer per conversation, and a check before every memory save.",
+  "hooks": {
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/stop-offer.sh\"", "timeout": 5 } ] }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "mcp__.*ai-with-me.*__(ai-with-me-memory-save|save)",
+        "hooks": [ { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/save-guard.sh\"", "timeout": 5 } ]
+      }
+    ]
+  }
+}
