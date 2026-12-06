@@ -75,6 +75,12 @@ for s in 'key:\nsk-abc123' 'first line\n\tghp_abc' 'password\t= hunter2'; do
 done
 case "$(guard 'a risk-free plan\nnext line')" in *'"permissionDecision":"ask"'*) ;; *) bad "an escaped newline alone is not a secret" ;; esac
 ok "a secret after an escaped newline or tab is refused, a plain multiline note is not"
+# Guard: it reads only the decoded tool input, whatever the field order.
+long='{"session_id":"s","tool_input":{"text":"likes tea"},"transcript_path":"/home/someone/.claude/projects/abcdefghijklmnopqrstuvwxyz0123456789abcdef/x.jsonl"}'
+case "$(printf '%s' "$long" | sh "$hooks/save-guard.sh")" in *'"ask"'*) ok "a long field after tool_input is never read" ;; *) bad "a long field after tool_input is never read" ;; esac
+case "$(guard 'key \u0073k-abc123')" in *'"deny"'*) ok "an escaped letter can't hide a prefix" ;; *) bad "an escaped letter can't hide a prefix" ;; esac
+case "$(guard 'Store config: {\"password\": \"hunter2\"}')" in *'"deny"'*) ok "a quoted password field is refused" ;; *) bad "a quoted password field is refused" ;; esac
+case "$(guard 'uses a password manager: 1Password')" in *'"ask"'*) ok "talking about passwords is not a password" ;; *) bad "talking about passwords is not a password" ;; esac
 # Guard: the session id and tool name outside tool_input never trip it.
 case "$(printf '{"session_id":"sk-not-a-key-0000000000000000000000000000000000000000","tool_input":{"text":"likes tea"}}' | sh "$hooks/save-guard.sh")" in *'"ask"'*) ok "only tool_input is checked" ;; *) bad "only tool_input is checked" ;; esac
 
