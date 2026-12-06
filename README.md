@@ -23,6 +23,7 @@ For someone who isn't technical: build a site, and give them one AI With Me memo
 | Skill | Folder | What it does |
 |---|---|---|
 | Build a site on GitHub Pages | `setup/ai-with-me-setup-github-pages/` | A first page on GitHub Pages, notes in a private GitHub repo, and proof the memory follows them |
+| Build a site on Cloudflare Pages | `setup/ai-with-me-setup-cloudflare-pages/` | A first page on Cloudflare Pages by drag and drop, notes in a private GitHub repo, and proof the memory follows them |
 
 ## Connecting to a WordPress site
 
