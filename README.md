@@ -1,6 +1,6 @@
 # AI With Me skills
 
-Skills that connect an AI app to a WordPress site running [AI With Me](https://ai-with-me.com), in one step. Once connected, the app can read the site and leave draft posts. It never publishes: the person reviews each draft and publishes it in WordPress.
+Skills that connect an AI app to a WordPress site running [AI With Me](https://ai-with-me.com), in one step. Once connected, the app can read the site and leave draft posts for the person to review. It publishes only if the person lets that app publish: under Your AI apps in WordPress, each app says whether it can.
 
 Each folder holds one skill, in a `SKILL.md` with a name and a description:
 
@@ -14,7 +14,7 @@ Each folder holds one skill, in a `SKILL.md` with a name and a description:
 | Cursor | `cursor/` | Coming soon |
 | Muse | `muse/` | Coming soon |
 
-You need AI With Me active on a site with a public https address. Its connection address is in WordPress under Settings > AI connections, and ends in `/wp-json/ai-with-me/v1/mcp`.
+You need AI With Me active on a site with a public https address. Its connection address is in WordPress: open the AI With Me menu, pick the app under Connect an AI app, and press Copy address. It ends in `/wp-json/ai-with-me/v1/mcp`.
 
 ## How the skills are built
 
