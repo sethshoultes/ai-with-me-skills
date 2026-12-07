@@ -65,7 +65,7 @@ Use the save tool's name as your server lists it: `ai-with-me-memory/save` on mc
 
 Add this repository as a plugin marketplace in Cursor, then install "AI With Me memory-saver". Cursor asks before it runs an MCP tool that isn't on its allow list, and shows the note in full. Never pick "Allowlist MCP Tool" for the save tool: Cursor would stop asking. Turn the plugin off in Cursor's plugin settings.
 
-**In the Cursor CLI (`cursor-agent`) the offer doesn't appear,** because the CLI doesn't run stop hooks. The secret check and Cursor's ask still apply there. To save a note, ask for it ("remember this").
+**What backs each part in Cursor.** The secret check and the ask are hook-backed: the plugin's `beforeMCPExecution` hook refuses secrets, and Cursor's own approval asks before every save. The offer is different. The plugin has a `stop` hook for it, but the Cursor CLI (`cursor-agent`) doesn't run stop hooks. So in the CLI the offer is best effort: it comes from a rule, not a hook, and the AI may or may not follow it. The plugin ships that rule (`rules/ai-with-me-memory-saver.mdc`), but in our tests the CLI didn't load a plugin's rules. Copy the file into your project's `.cursor/rules/` folder, and the CLI picks it up. You can always ask for a save yourself ("remember this").
 
 ### How it's built and tested
 

@@ -1,0 +1,12 @@
+---
+description: AI With Me memory-saver. Offers once per conversation to save a note to the person's AI With Me memory.
+alwaysApply: true
+---
+
+# AI With Me memory-saver
+
+Once per conversation, after at least four replies, when the conversation reaches a natural end: if it produced something worth keeping (a decision, a preference, a fact the person will want again), use the ai-with-me-remember skill to offer it once.
+
+- If nothing is worth keeping, don't mention it.
+- If the person says no, don't offer again in this conversation.
+- Never save without a yes to the exact note.

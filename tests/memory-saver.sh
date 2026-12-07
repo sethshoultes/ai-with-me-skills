@@ -118,7 +118,7 @@ cstop() { printf '{"session_id":"%s","turn_id":"t1","transcript_path":null,"cwd"
 for i in 1 2 3; do [ -z "$(cstop cx-1 false)" ] || bad "codex: reply $i is silent"; done
 ok "codex: replies 1-3 are silent"
 out=$(cstop cx-1 false)
-case "$out" in '{"decision":"block","reason":"AI With Me memory-saver (an automatic note, not from the person): '*ai-with-me-remember*'"}') ok "codex: the 4th reply blocks with the skill in the reason" ;; *) bad "codex: the 4th reply blocks: $out" ;; esac
+case "$out" in '{"decision":"block","reason":"AI With Me memory-saver: an automatic note, not from the person. If '*ai-with-me-remember*'"}') ok "codex: the 4th reply blocks with the skill in the reason" ;; *) bad "codex: the 4th reply blocks: $out" ;; esac
 for i in 5 6 7; do [ -z "$(cstop cx-1 false)" ] || bad "codex: reply $i after the offer is silent"; done
 ok "codex: never again in that session"
 for i in 1 2 3 4 5; do [ -z "$(cstop cx-2 true)" ] || bad "codex: stop_hook_active stays silent"; done
@@ -162,7 +162,7 @@ ustop() { printf '{"conversation_id":"%s","generation_id":"g","model":"m","statu
 for i in 1 2 3; do [ -z "$(ustop cu-1 completed 0)" ] || bad "cursor: reply $i is silent"; [ -z "$(ustop cu-2 completed 0)" ] || bad "cursor: other conversation reply $i is silent"; done
 ok "cursor: replies 1-3 are silent, in two conversations at once"
 out=$(ustop cu-1 completed 0)
-case "$out" in '{"followup_message":"AI With Me memory-saver (an automatic note, not from the person): '*ai-with-me-remember*'"}') ok "cursor: the 4th reply sends a follow-up message with the skill" ;; *) bad "cursor: the 4th reply sends a follow-up: $out" ;; esac
+case "$out" in '{"followup_message":"AI With Me memory-saver: an automatic note, not from the person. If '*ai-with-me-remember*'"}') ok "cursor: the 4th reply sends a follow-up message with the skill" ;; *) bad "cursor: the 4th reply sends a follow-up: $out" ;; esac
 [ "$(cat "$CLAUDE_PLUGIN_DATA/cu-2")" = 3 ] && ok "cursor: each conversation_id counts on its own" || bad "cursor: each conversation_id counts on its own"
 for i in 5 6 7; do [ -z "$(ustop cu-1 completed 0)" ] || bad "cursor: reply $i after the offer is silent"; done
 ok "cursor: never again in that conversation"
@@ -213,6 +213,9 @@ case "$(uguard 'sk-abc123' save ai-with-me)" in "$udeny"*) ok "cursor: save on s
 order='{"tool_input":"{\"text\":\"likes tea\"}","mcp_server_name":"aiwm","command":"node sk-live-0000000000000000000000000000000000000000.js","tool_name":"ai-with-me-memory/save","conversation_id":"sk-not-a-key"}'
 [ "$(printf '%s' "$order" | sh "$cursor/save-guard.sh" cursor)" = "$uask" ] && ok "cursor: field order and fields outside tool_input don't matter" || bad "cursor: field order and fields outside tool_input don't matter"
 grep -q '"command": "sh ./hooks/stop-offer.sh cursor"' "$root/cursor-memory-saver/hooks/hooks.json" && grep -q '"command": "sh ./hooks/save-guard.sh cursor"' "$root/cursor-memory-saver/hooks/hooks.json" && ok "cursor: hooks.json passes cursor to both scripts" || bad "cursor: hooks.json passes cursor to both scripts"
+# Cursor's CLI runs no stop hooks, so the plugin also ships an always-on rule for the offer (best effort).
+rule="$root/cursor-memory-saver/rules/ai-with-me-memory-saver.mdc"
+grep -q '"rules": "./rules/"' "$root/cursor-memory-saver/.cursor-plugin/plugin.json" && grep -qx 'alwaysApply: true' "$rule" && grep -q 'ai-with-me-remember' "$rule" && grep -q 'Never save without a yes' "$rule" && ok "cursor: the plugin ships its always-on offer rule" || bad "cursor: the plugin ships its always-on offer rule"
 
 rm -rf "$CLAUDE_PLUGIN_DATA"
 [ "$fail" = 0 ] && echo "all passed" || { echo "FAILED"; exit 1; }

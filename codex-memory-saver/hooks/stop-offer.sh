@@ -35,8 +35,9 @@ if [ "$count" -lt 4 ]; then
   exit 0
 fi
 printf 'offered' > "$file"
-# Codex and Cursor send this text as the next prompt, so it says it is an automatic note, not the person speaking.
-note='AI With Me memory-saver (an automatic note, not from the person): if this conversation produced something worth keeping (a decision, a preference, a fact the person will want again), use the ai-with-me-remember skill to offer it once. If nothing is worth keeping, reply only \"Nothing to save.\" Never save without a yes.'
+# Codex and Cursor send this text as the next prompt, so it says it is an automatic note, not the person speaking. Codex
+# shows it to the person under its own "Blocked by hook" label, so it opens with the plugin's name.
+note='AI With Me memory-saver: an automatic note, not from the person. If this conversation produced something worth keeping (a decision, a preference, a fact the person will want again), use the ai-with-me-remember skill to offer it once. If nothing is worth keeping, reply only \"Nothing to save.\" Never save without a yes.'
 case "$app" in
   codex) printf '{"decision":"block","reason":"%s"}\n' "$note" ;;
   cursor) printf '{"followup_message":"%s"}\n' "$note" ;;
