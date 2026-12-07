@@ -14,7 +14,60 @@ Each folder holds one skill, in a `SKILL.md` with a name and a description:
 | Cursor | `cursor/` | Coming soon |
 | Muse | `muse/` | Coming soon |
 
-**The memory-saver (Claude Code).** A second plugin, `ai-with-me-memory-saver` in `claude-code-memory-saver/`. Install it with `/plugin install ai-with-me-memory-saver@ai-with-me`. While it's on, it offers once per conversation, after the fourth reply, to save one short note to your AI With Me memory. It shows the exact note first and asks you before every memory save, including ones you request. It refuses notes that look like they hold a secret. Turn it off with `/plugin`. Its hook tests run with `sh tests/memory-saver.sh`. Its secret list is a copy of the cloud's (`src/lib/secrets.ts`): `python3 tests/secret_prefixes_sync.py` fails when a prefix there is missing here.
+## The memory-saver
+
+A plugin, `ai-with-me-memory-saver`. While it's on, it offers once per conversation, after the fourth reply, to save one short note to your AI With Me memory. It shows the exact note first, and the app asks you before every memory save, including ones you request. It refuses notes that look like they hold a secret.
+
+| App | Folder | How to install it |
+|---|---|---|
+| Claude Code | `claude-code-memory-saver/` | `/plugin install ai-with-me-memory-saver@ai-with-me`. Turn it off with `/plugin`. |
+| Codex | `codex-memory-saver/` | See [Codex](#codex) below |
+| Cursor | `cursor-memory-saver/` | See [Cursor](#cursor) below |
+
+### Codex
+
+**Codex app.** Run `codex plugin marketplace add sethshoultes/ai-with-me-skills`. Then install "AI With Me memory-saver" from Plugins in the Codex app, and trust its hooks in `/hooks`.
+
+**Codex CLI.** The CLI doesn't run a plugin's hooks, so add them yourself:
+
+1. Copy the `codex-memory-saver` folder somewhere, for example `~/ai-with-me/codex-memory-saver`.
+2. Add its two hooks to `~/.codex/hooks.json`, with that folder's absolute path:
+
+   ```json
+   {
+     "hooks": {
+       "Stop": [
+         { "hooks": [{ "type": "command", "command": "sh \"/ABSOLUTE/PATH/codex-memory-saver/hooks/stop-offer.sh\" codex", "timeout": 5 }] }
+       ],
+       "PreToolUse": [
+         {
+           "matcher": "^mcp__.+_ai_with_me_memory_save$|^mcp__[A-Za-z0-9_]*ai_with_me[A-Za-z0-9_]*__save$",
+           "hooks": [{ "type": "command", "command": "sh \"/ABSOLUTE/PATH/codex-memory-saver/hooks/save-guard.sh\" codex", "timeout": 5 }]
+         }
+       ]
+     }
+   }
+   ```
+
+3. Trust them in `/hooks`.
+4. Copy `codex-memory-saver/skills/ai-with-me-remember` into `~/.agents/skills/`.
+
+**Keep Codex asking before every save (app and CLI).** Add this to `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.<your-ai-with-me-server>.tools."ai-with-me-memory/save"]
+approval_mode = "prompt"
+```
+
+Use the save tool's name as your server lists it: `ai-with-me-memory/save` on mcp.ai-with-me.com, `ai-with-me-memory-save` on a WordPress site. Codex reads a tool's own `approval_mode` first, then the server's `default_tools_approval_mode`, and only remembers a "for this session" approval in `auto` mode. (Checked in Codex's source; live check pending.)
+
+### Cursor
+
+Add this repository as a plugin marketplace in Cursor, then install "AI With Me memory-saver". Cursor asks before it runs an MCP tool that isn't on its allow list, so don't add the save tool to the allow list. Turn the plugin off in Cursor's plugin settings.
+
+### How it's built and tested
+
+The three plugins run the same hook scripts. `claude-code-memory-saver/hooks/` is the source, and `python3 bin/build.py` copies them into the Codex and Cursor folders (`--check` fails when a copy differs). The hook tests run with `sh tests/memory-saver.sh`. The secret list is a copy of the cloud's (`src/lib/secrets.ts`): `python3 tests/secret_prefixes_sync.py` fails when a prefix there is missing here, or when a plugin's copy differs.
 
 ## Setup skills
 
