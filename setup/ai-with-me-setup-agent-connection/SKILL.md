@@ -16,7 +16,7 @@ Go one step at a time. Say what they'll see before they click. Wait for them to 
 Ask for their site's address, like `https://example.com`. Then read these yourself, with your web tool, and keep what each one says. Don't send them to read anything.
 
 1. **`<site>/.well-known/ai-catalog.json`** is the site's list of what it offers AI apps. Look for an entry whose `type` is `application/mcp-server-card+json`. Its `data` gives the site's name (`title`), the AI With Me version (`version`), and in `remotes` the address apps connect to. That address ends in `/wp-json/ai-with-me/v1/mcp`.
-   - **No such file (a 404)?** AI With Me isn't installed or switched on yet, or it's older than 0.4. Ask them to install it from WordPress, and check again.
+   - **No such file (a 404)?** AI With Me isn't installed or switched on yet, or it's older than 0.4. It isn't in the WordPress plugin directory. They download the zip from https://ai-with-me.com/download/, then in WordPress go to **Plugins**, **Add New**, **Upload Plugin**, choose the zip and activate it. Then check again.
 2. **The connection address itself.** Ask it to start a session without signing in. It should refuse, with a `WWW-Authenticate` line whose `resource_metadata` names a second address.
 3. **That second address** is the sign-in description. Its `authorization_servers` says who signs apps in: their own site, with their own WordPress login.
 4. **The login page, `<site>/wp-login.php`.** If it shows "AI agent? Email me a sign-in link", the Agent sign-in add-on is on (Part 4).
@@ -31,7 +31,7 @@ Their notes live in their AI With Me account, not in the site, so they follow th
 
 1. **Connect this app to AI With Me.** The address is `https://mcp.ai-with-me.com`. Walk them through adding it the way this app adds a custom connector. If you don't know this app's steps, read https://github.com/sethshoultes/ai-with-me-kb/blob/main/pages/connecting-each-app.md yourself and tell them each click.
 2. **Sign in.** The app opens AI With Me's page. They type their email, then the 6-digit code from the email. The code works for 10 minutes.
-3. **Choose where notes live.** The first time, the page asks. Pick one with them: a private GitHub repository, their Google Drive, or their own computer. Follow the page's steps for it.
+3. **Choose where notes live.** The first time, the page asks them to connect a private GitHub repository: a new, empty one, where they install the AI With Me app on GitHub for that one repository. Follow the page's steps. Google Drive and their own computer are coming, but aren't offered yet.
 4. **The Allow screen.** **Public** is ticked and **Private** isn't. Public here means any of *their own* AI apps, never the internet. Tell them to tick the **same boxes for every app** they connect, so every app finds every note. Then they press **Allow**.
 
 ## Part 3: connect this app to their site
@@ -48,11 +48,12 @@ Their notes live in their AI With Me account, not in the site, so they follow th
 
 Skip this unless they run an **AI agent**: a program that works on its own, opens the site in its own browser, and has **its own email inbox**. A chat app like this one never needs it.
 
-1. **Open Agent sign-in.** In WordPress, the **AI With Me** menu, then **More**, then **Agent sign-in**. Its address is `<site>/wp-admin/admin.php?page=ai-with-me-agent-login`. Only an administrator can approve an agent, because approving one makes a new user.
-2. **Approve the agent.** They type the agent's own email address. It must be an inbox only the agent reads, never their own: whoever reads that inbox can sign in. Then they pick a role. The page says in a sentence what each one can do. Suggest the smallest that does the job, then they press **Approve**. The page says "Agent approved. They can ask for a sign-in link on the login page."
-3. **Tell the agent how to sign in.** On `<site>/wp-login.php` it chooses "AI agent? Email me a sign-in link" and types its address. The page answers "If that address belongs to an approved agent, a sign-in link is on its way. It works once, for 15 minutes." The same answer goes to everyone, so nobody can use it to find out which addresses are approved.
-4. **The link.** Opening it doesn't sign the agent in. The page says "Sign in as <its name>", and the agent presses that button. A used link reads "This link was already used. Ask for a new one." The agent never has a password; it asks for a new link each time.
-5. **Staying in control.** On the same Agent sign-in page, **Revoke** signs the agent out everywhere, voids its links and takes its role away, keeping its user and its posts. The page lists the last 30 days of sign-ins, approvals and revokes. If they use the Two Factor plugin, they exempt agent users from it.
+1. **Get the add-on, if it isn't there.** Agent sign-in is a separate add-on, AI With Me Agent sign-in. They download it from https://ai-with-me.com/add-ons/ and upload it the same way as AI With Me (**Plugins**, **Add New**, **Upload Plugin**). If the login page already shows "AI agent? Email me a sign-in link", it's installed.
+2. **Open Agent sign-in.** In WordPress, the **AI With Me** menu, then **More**, then **Agent sign-in**. Its address is `<site>/wp-admin/admin.php?page=ai-with-me-agent-login`. Only an administrator can approve an agent, because approving one makes a new user.
+3. **Approve the agent.** They type the agent's own email address. It must be an inbox only the agent reads, never their own: whoever reads that inbox can sign in. Then they pick a role. The page says in a sentence what each one can do. Suggest the smallest that does the job, then they press **Approve**. The page says "Agent approved. They can ask for a sign-in link on the login page."
+4. **Tell the agent how to sign in.** On `<site>/wp-login.php` it chooses "AI agent? Email me a sign-in link" and types its address. The page answers "If that address belongs to an approved agent, a sign-in link is on its way. It works once, for 15 minutes." The same answer goes to everyone, so nobody can use it to find out which addresses are approved.
+5. **The link.** Opening it doesn't sign the agent in. The page says "Sign in as <its name>", and the agent presses that button. A used link reads "This link was already used. Ask for a new one." The agent never has a password; it asks for a new link each time.
+6. **Staying in control.** On the same Agent sign-in page, **Revoke** signs the agent out everywhere, voids its links and takes its role away, keeping its user and its posts. The page lists the last 30 days of sign-ins, approvals and revokes. If the site uses the **Two Factor** plugin (by WordPress.org contributors), it stops the agent at its prompt after the link, and the Agent sign-in page warns about it. The site's administrator exempts the agent: in WordPress, **Users**, edit the agent's user, and under **Two-Factor Options** leave every method off for it.
 
 ## Part 5: show them it works
 
