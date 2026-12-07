@@ -1,0 +1,12 @@
+{
+  "name": "ai-with-me",
+  "interface": { "displayName": "AI With Me" },
+  "plugins": [
+    {
+      "name": "ai-with-me-memory-saver",
+      "source": { "source": "local", "path": "./codex-memory-saver" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

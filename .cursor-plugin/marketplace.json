@@ -1,0 +1,15 @@
+{
+  "name": "ai-with-me",
+  "description": "AI With Me plugins for Cursor.",
+  "owner": {
+    "name": "Seth Shoultes",
+    "url": "https://ai-with-me.com"
+  },
+  "plugins": [
+    {
+      "name": "ai-with-me-memory-saver",
+      "source": "./cursor-memory-saver",
+      "description": "Offers once per conversation to save a note to your AI With Me memory, and Cursor asks you before every memory save."
+    }
+  ]
+}

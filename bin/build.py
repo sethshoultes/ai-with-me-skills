@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Write the shared block of every SKILL.md, and build dist/.
+"""Write the shared block of every SKILL.md, copy the memory-saver's hooks, and build dist/.
 
-  bin/build.py           rewrite each SKILL.md's block between the markers
-  bin/build.py --check   exit 1 if any SKILL.md differs from what it would write
+  bin/build.py           rewrite each SKILL.md's block between the markers, and the hook copies
+  bin/build.py --check   exit 1 if any SKILL.md or hook copy differs from what it would write
   bin/build.py --dist    also write dist/: one zip per skill and the agent-skills index
 
 The block is shared.md plus the tool list, read from each plugin's tools file at the
 commit pinned in sources.json, so the tool names are never typed by hand.
+
+The memory-saver's hook files live in claude-code-memory-saver/hooks/. A plugin installs
+by folder, so the Codex and Cursor plugins each carry byte-identical copies.
 """
 import hashlib
 import io
@@ -21,6 +24,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 START, END = "<!-- ai-with-me:start (bin/build.py writes this block) -->", "<!-- ai-with-me:end -->"
 BLOCK = re.compile(re.escape(START) + r".*?" + re.escape(END), re.S)
 SCHEMA = "https://schemas.agentskills.io/discovery/0.2.0/schema.json"
+# The memory-saver's shared hook files: the source folder, the files, and the plugins that carry copies.
+HOOKS = ROOT / "claude-code-memory-saver" / "hooks"
+HOOK_FILES = ("stop-offer.sh", "save-guard.sh", "tool-input.awk", "secret-prefixes.txt")
+HOOK_COPIES = ("codex-memory-saver", "cursor-memory-saver")
 # A zip entry's date, fixed so the same files always make the same bytes and digest.
 ZIP_DATE = (2026, 1, 1, 0, 0, 0)
 
@@ -57,6 +64,21 @@ def skills():
     return sorted(p for p in ROOT.glob("*/**/SKILL.md") if "dist" not in p.parts)
 
 
+def hook_copies(check):
+    """Each copy of the shared hook files that differs from the source, written over unless check."""
+    stale = []
+    for plugin in HOOK_COPIES:
+        for name in HOOK_FILES:
+            src, dst = HOOKS / name, ROOT / plugin / "hooks" / name
+            if dst.is_file() and dst.read_bytes() == src.read_bytes():
+                continue
+            stale.append(str(dst.relative_to(ROOT)))
+            if not check:
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                dst.write_bytes(src.read_bytes())
+    return stale
+
+
 def frontmatter(text, path):
     m = re.match(r"---\nname: (\S+)\ndescription: (.+)\n---\n", text)
     if not m:
@@ -79,6 +101,9 @@ def zip_bytes(folder):
 
 def main(argv):
     check, dist = "--check" in argv, "--dist" in argv
+    hooks_stale = hook_copies(check)
+    if check and hooks_stale:
+        sys.exit("build: hook copies differ from claude-code-memory-saver/hooks/, run bin/build.py: " + ", ".join(hooks_stale))
     block = f"{START}\n{(ROOT / 'shared.md').read_text()}\n{tool_list()}{END}"
     stale, index = [], []
     for path in skills():
@@ -91,7 +116,8 @@ def main(argv):
             stale.append(str(path.relative_to(ROOT)))
             if not check:
                 path.write_text(new)
-        if dist:
+        # The Codex and Cursor copies of a skill share its name, so only the source goes in dist/.
+        if dist and path.relative_to(ROOT).parts[0] not in HOOK_COPIES:
             out = ROOT / "dist" / name
             out.mkdir(parents=True, exist_ok=True)
             (out / "SKILL.md").write_text(new)
@@ -104,7 +130,8 @@ def main(argv):
         (ROOT / "dist" / "index.json").write_text(json.dumps({"$schema": SCHEMA, "skills": index}, indent=2) + "\n")
     if check and stale:
         sys.exit("build: out of date, run bin/build.py: " + ", ".join(stale))
-    print(f"build: {len(skills())} skills" + (", stale: " + ", ".join(stale) if stale else ", all current"))
+    print(f"build: {len(skills())} skills" + (", stale: " + ", ".join(stale) if stale else ", all current")
+          + (f"; hook copies written: {', '.join(hooks_stale)}" if hooks_stale else f"; {len(HOOK_COPIES) * len(HOOK_FILES)} hook copies current"))
 
 
 if __name__ == "__main__":

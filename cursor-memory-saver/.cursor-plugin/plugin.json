@@ -1,0 +1,20 @@
+{
+  "name": "ai-with-me-memory-saver",
+  "displayName": "AI With Me memory-saver",
+  "version": "0.1.0",
+  "description": "While on, it offers once per conversation to save a note to your AI With Me memory, and refuses notes that look like they hold a secret. Cursor asks you before every memory save.",
+  "author": {
+    "name": "Seth Shoultes"
+  },
+  "homepage": "https://ai-with-me.com/connect/",
+  "repository": "https://github.com/sethshoultes/ai-with-me-skills",
+  "license": "GPL-2.0-or-later",
+  "keywords": [
+    "ai-with-me",
+    "memory",
+    "mcp"
+  ],
+  "hooks": "./hooks/hooks.json",
+  "skills": "./skills/",
+  "rules": "./rules/"
+}

@@ -6,6 +6,8 @@ pattern's literal start is expanded ((?:a|b) and [abc] at the start become every
 a line of secret-prefixes.txt. Patterns with no literal start (KEY=value, credentials in a URL) are shapes, not
 prefixes: the guard has its own pattern for each, named in SHAPES below.
 
+It also fails when a plugin's copy of secret-prefixes.txt (COPIES below) differs from the source list.
+
   python3 tests/secret_prefixes_sync.py              fetch the source at its pinned ref with gh
   python3 tests/secret_prefixes_sync.py <file.ts>    read a local copy instead
 """
@@ -14,6 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LIST = ROOT / "claude-code-memory-saver/hooks/secret-prefixes.txt"
+COPIES = [ROOT / p / "hooks/secret-prefixes.txt" for p in ("codex-memory-saver", "cursor-memory-saver")]
 SHAPES = ("(?:api[_ -]?key|token|secret|password|passwd)", ":\\/\\/[^/\\s:@]+:")  # matched by save-guard.sh's own patterns
 
 def source_text(argv):
@@ -46,6 +49,9 @@ def literal_starts(src):
     return {"".join(p) for p in itertools.product(*parts)} if parts else set()
 
 def main(argv):
+    differ = [str(c.relative_to(ROOT)) for c in COPIES if not c.is_file() or c.read_bytes() != LIST.read_bytes()]
+    if differ:
+        sys.exit("sync: differs from claude-code-memory-saver/hooks/secret-prefixes.txt, run bin/build.py: " + ", ".join(differ))
     text = source_text(argv)
     patterns = re.findall(r"^\s*/(.+)/[a-z]*,\s*//", text, re.M)
     if len(patterns) < 10:
@@ -61,7 +67,7 @@ def main(argv):
         missing += sorted(s for s in starts if s not in have)
     if missing:
         sys.exit("sync: in the cloud's list but not in secret-prefixes.txt: " + ", ".join(repr(m) for m in missing))
-    print(f"sync: all {len(patterns)} patterns covered")
+    print(f"sync: all {len(patterns)} patterns covered, and {len(COPIES)} copies match")
 
 if __name__ == "__main__":
     main(sys.argv[1:])
