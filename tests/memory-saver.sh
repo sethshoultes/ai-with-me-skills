@@ -217,5 +217,37 @@ grep -q '"command": "sh ./hooks/stop-offer.sh cursor"' "$root/cursor-memory-save
 rule="$root/cursor-memory-saver/rules/ai-with-me-memory-saver.mdc"
 grep -q '"rules": "./rules/"' "$root/cursor-memory-saver/.cursor-plugin/plugin.json" && grep -qx 'alwaysApply: true' "$rule" && grep -q 'ai-with-me-remember' "$rule" && grep -q 'Never save without a yes' "$rule" && ok "cursor: the plugin ships its always-on offer rule" || bad "cursor: the plugin ships its always-on offer rule"
 
+# Fails closed (maint-review's read of #12): when the guard can't read the note or its own list, it refuses with
+# exit 2, the deny on stdout and the reason on stderr. Never a silent pass, which on Codex looks like "clean".
+fc=$(mktemp -d)
+key='sk_live_abcdefghij1234567890'
+mkdir "$fc/bin"
+for c in cat dirname sed grep; do ln -s "$(command -v "$c")" "$fc/bin/$c"; done # a PATH with no awk on it
+input_for() { # input_for <app> <tool_input JSON, or "" for none>
+  if [ "$1" = cursor ]; then
+    printf '{"tool_name":"ai-with-me-memory/save","mcp_server_name":"aiwm"%s}' "${2:+,\"tool_input\":$2}"
+  else
+    printf '{"hook_event_name":"PreToolUse","tool_name":"mcp__aiwm__ai_with_me_memory_save"%s}' "${2:+,\"tool_input\":$2}"
+  fi
+}
+refused() { # refused <label> <hooks dir> <app> <input> [PATH]
+  out=$(printf '%s' "$4" | env PATH="${5:-$PATH}" /bin/sh "$2/save-guard.sh" "$3" 2>"$fc/err"); rc=$?
+  case "$out" in *'"permissionDecision":"deny"'*|*'"permission":"deny"'*) d=yes ;; *) d=no ;; esac
+  if [ "$rc" = 2 ] && [ "$d" = yes ] && grep -q "the secret check couldn't run" "$fc/err"; then ok "$3: $1: refused, exit 2, with the reason"; else bad "$3: $1: refused (exit $rc, deny=$d, stderr: $(cat "$fc/err"))"; fi
+}
+for p in claude:claude-code-memory-saver codex:codex-memory-saver cursor:cursor-memory-saver; do
+  app=${p%%:*}; dir=${p#*:}
+  for case in list awk; do cp -R "$root/$dir/hooks" "$fc/$dir-$case"; done
+  rm "$fc/$dir-list/secret-prefixes.txt" "$fc/$dir-awk/tool-input.awk"
+  if [ "$app" = cursor ]; then note="\"{\\\"text\\\":\\\"the key is $key\\\"}\""; else note="{\"text\":\"the key is $key\"}"; fi
+  refused "no tool_input" "$root/$dir/hooks" "$app" "$(input_for "$app" "")"
+  refused "tool_input an array" "$root/$dir/hooks" "$app" "$(input_for "$app" '[]')"
+  refused "the prefix list missing" "$fc/$dir-list" "$app" "$(input_for "$app" "$note")"
+  refused "tool-input.awk missing" "$fc/$dir-awk" "$app" "$(input_for "$app" "$note")"
+  refused "no awk on the PATH" "$root/$dir/hooks" "$app" "$(input_for "$app" "$note")" "$fc/bin"
+done
+for app in claude codex; do refused "input that is not JSON" "$hooks" "$app" 'not json at all'; done
+rm -rf "$fc"
+
 rm -rf "$CLAUDE_PLUGIN_DATA"
 [ "$fail" = 0 ] && echo "all passed" || { echo "FAILED"; exit 1; }

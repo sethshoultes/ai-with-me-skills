@@ -18,16 +18,24 @@ if [ "$app" = cursor ]; then
     *) exit 0 ;;
   esac
 fi
-note=$(printf '%s' "$input" | awk -f "$(dirname "$0")/tool-input.awk")
-list="$(dirname "$0")/secret-prefixes.txt"
-deny() {
+verdict() {
   if [ "$app" = cursor ]; then
     printf '{"permission":"deny","user_message":"%s","agent_message":"%s"}\n' "$1" "$1"
   else
     printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"%s"}}\n' "$1"
   fi
-  exit 0
 }
+deny() { verdict "$1"; exit 0; }
+# Fails closed: when the guard can't read the note or its own list, it refuses, never lets the save through unchecked.
+# The deny goes on stdout, the reason on stderr, and exit 2 blocks the call in Claude Code, Codex and Cursor alike.
+refuse() {
+  why="AI With Me memory-saver: $1 so this save is refused, since the secret check couldn't run. Try again, or turn the memory-saver off and on."
+  verdict "$why"; printf '%s\n' "$why" >&2; exit 2
+}
+note=$(printf '%s' "$input" | awk -f "$(dirname "$0")/tool-input.awk") || refuse "the note couldn't be read (awk or tool-input.awk failed),"
+[ -n "$note" ] || refuse "the hook input had no note in tool_input,"
+list="$(dirname "$0")/secret-prefixes.txt"
+[ -f "$list" ] && [ -r "$list" ] || refuse "its list of secret prefixes is missing,"
 while IFS= read -r p; do
   case "$p" in ''|'#'*) continue ;; esac
   # Only at the start of a word, so "risk-free" or "task-list" never trip "sk-". Matched literally, so "sl." never
