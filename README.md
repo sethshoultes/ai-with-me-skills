@@ -14,12 +14,16 @@ Each folder holds one skill, in a `SKILL.md` with a name and a description:
 | Cursor | `cursor/` | Coming soon |
 | Muse | `muse/` | Coming soon |
 
+**The memory-saver (Claude Code).** A second plugin, `ai-with-me-memory-saver` in `claude-code-memory-saver/`. Install it with `/plugin install ai-with-me-memory-saver@ai-with-me`. While it's on, it offers once per conversation, after the fourth reply, to save one short note to your AI With Me memory. It shows the exact note first and asks you before every memory save, including ones you request. It refuses notes that look like they hold a secret. Turn it off with `/plugin`. Its hook tests run with `sh tests/memory-saver.sh`. Its secret list is a copy of the cloud's (`src/lib/secrets.ts`): `python3 tests/secret_prefixes_sync.py` fails when a prefix there is missing here.
+
 ## Setup skills
 
 For someone who isn't technical: build a site, and give them one AI With Me memory that follows them to every site and AI app. Their memory lives in their AI With Me account, not in any one site.
 
 | Skill | Folder | What it does |
 |---|---|---|
+| Build a site on GitHub Pages | `setup/ai-with-me-setup-github-pages/` | A first page on GitHub Pages, notes in a private GitHub repo, and proof the memory follows them |
+| Build a site on Cloudflare Pages | `setup/ai-with-me-setup-cloudflare-pages/` | A first page on Cloudflare Pages by drag and drop, notes in a private GitHub repo, and proof the memory follows them |
 | Move between a static site and WordPress | `setup/ai-with-me-setup-static-and-wordpress/` | Either way round: the WordPress site for posts and drafts, the account for memory, and proof the memory follows them |
 
 ## Connecting to a WordPress site
