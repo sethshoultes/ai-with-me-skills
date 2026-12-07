@@ -25,6 +25,7 @@ For someone who isn't technical: build a site, and give them one AI With Me memo
 | Build a site on GitHub Pages | `setup/ai-with-me-setup-github-pages/` | A first page on GitHub Pages, notes in a private GitHub repo, and proof the memory follows them |
 | Build a site on Cloudflare Pages | `setup/ai-with-me-setup-cloudflare-pages/` | A first page on Cloudflare Pages by drag and drop, notes in a private GitHub repo, and proof the memory follows them |
 | Move between a static site and WordPress | `setup/ai-with-me-setup-static-and-wordpress/` | Either way round: the WordPress site for posts and drafts, the account for memory, and proof the memory follows them |
+| Connect an AI to a WordPress site | `setup/ai-with-me-setup-agent-connection/` | Reads the site's published files, sets up AI With Me memory first, connects the app, and walks through Agent sign-in for an AI agent with its own inbox |
 
 ## Connecting to a WordPress site
 
