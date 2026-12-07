@@ -24,8 +24,8 @@ Ask whether this app is already connected to `https://mcp.ai-with-me.com`. If yo
 
 They have a site on GitHub Pages or Cloudflare Pages, and now a WordPress site too.
 
-1. **The WordPress site needs:** WordPress 6.9 or newer on PHP 8.1 or newer, a public https address, and a single site, not a multisite network.
-2. **Install two plugins.** In WordPress, under Plugins, they install the free **MCP Adapter** from WordPress.org and activate it. Then they download AI With Me from https://ai-with-me.com, upload the zip under Plugins > Add New > Upload Plugin, and activate it. WordPress won't activate AI With Me until the MCP Adapter is active.
+1. **Check the site is new enough.** It needs WordPress 6.9 or newer, on PHP 8.1 or newer, at a public https address. To check, they open **Tools > Site Health**, then the **Info** tab. The WordPress version is under **WordPress**, and the PHP version under **Server**. Ask them to read you both numbers. If either is older, their host can update it; stop here until it's done.
+2. **Install two plugins.** In WordPress, under Plugins, they install the free **MCP Adapter** from WordPress.org and activate it. Then they download AI With Me from https://ai-with-me.com/download/. It's a zip file: they don't open it. They upload it as it is under **Plugins > Add New > Upload Plugin**, and activate it. WordPress won't activate AI With Me until the MCP Adapter is active.
 3. **Leave the Memory add-on off for now.** Their memory already lives in their account. A second memory on the site would be a separate set of notes that doesn't follow them. If they want it later, see "Good to know" below.
 4. **Connect this app to the site.** In WordPress they open the AI With Me menu, pick this app under **Connect an AI app**, and press **Copy address**. They add that address as a second custom connector in this app, sign in with their normal WordPress login, check the app's name, and press **Allow**.
 5. **Use both.** Recall what you know about their first site, then offer to write a WordPress draft post about it. A draft is never live until they publish it in WordPress.
@@ -48,6 +48,7 @@ They already use AI With Me on WordPress, and want a simple page on GitHub Pages
 
 - **Two connections, two jobs.** `https://mcp.ai-with-me.com` is their memory. Their WordPress address is for posts and drafts on that site. If both offer `ai-with-me-memory` tools because the Memory add-on is on, use the account's for anything that should follow them, and say which one you used.
 - **The WordPress Memory add-on and the account can't share notes yet.** Each refuses a notes repository the other has claimed, and moving notes between them isn't built. When it is, this skill will say how.
+- **If AI With Me won't activate on a multisite network:** it works on a single WordPress site only. They can tell they're on a network if there's a **My Sites** menu at the top of WordPress. A single site in its own install works.
 - **If a note saved in one app isn't found in another,** the two apps were given different boxes on the Allow screen. They can change them at https://mcp.ai-with-me.com/account, under AI apps.
 
 The section below is shared by every AI With Me skill and is written for a WordPress site. It applies to the WordPress connection. Through `https://mcp.ai-with-me.com` you have only the memory tools.
