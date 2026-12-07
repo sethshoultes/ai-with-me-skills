@@ -1,0 +1,28 @@
+{
+  "description": "AI With Me memory-saver: one offer per conversation, and a check before every memory save.",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/hooks/stop-offer.sh\" codex",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "^mcp__.+_ai_with_me_memory_save$|^mcp__[A-Za-z0-9_]*ai_with_me[A-Za-z0-9_]*__save$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/hooks/save-guard.sh\" codex",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

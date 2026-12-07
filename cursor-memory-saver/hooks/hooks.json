@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "hooks": {
+    "stop": [{ "command": "sh ./hooks/stop-offer.sh cursor" }],
+    "beforeMCPExecution": [{ "command": "sh ./hooks/save-guard.sh cursor" }]
+  }
+}
