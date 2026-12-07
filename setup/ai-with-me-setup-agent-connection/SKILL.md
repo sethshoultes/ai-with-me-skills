@@ -62,16 +62,16 @@ Skip this unless they run an **AI agent**: a program that works on its own, open
 
 ## Part 6: reconnecting an app that's already been connected
 
-Use this when the site's connection is there but doesn't work right: it was disconnected, it has no memory tools, or it acts as the wrong person. Until AI With Me has a one-step Reconnect button, this is the way.
+Use this when the site's connection is there but doesn't work right: it was disconnected, it has no memory tools, or it acts as the wrong person.
 
 1. **Check who the connection acts as.** If the site's tools still answer, call `ai-with-me/site-info` and read "signed in as" back to them. A connection acts as whoever was signed in to WordPress when it was made, and only that person can widen what it does. If it's the wrong person, or the tools don't answer at all, go on.
-2. **Don't use the Reconnect link in WordPress for this.** The link in **Your AI apps** that reads "Reconnect to add …" only opens the **Connect an AI app** tab. It has no Allow screen and no memory box, so it can't add memory or change who the app acts as.
-3. **The role cards on the Connect tab are not the Allow screen.** **Drafts only**, **Author**, **Editor** and **Administrator** there only set which choice the Allow screen starts on next time. Picking one grants nothing, and there is no memory box on that page.
-4. **Remove the old connection.** In WordPress, the **AI With Me** menu, then **Your AI apps**: they press **Disconnect** on that app's row. In this app, they remove the old custom connector for the site too.
-5. **Sign in to WordPress as the right person first.** If this browser is signed in as someone else, they sign out, or press **Not you?** when the Allow screen appears.
-6. **Make the connector again.** In this app, add a custom connector with the site's address from Part 1 (ending `/wp-json/ai-with-me/v1/mcp`), as in Part 3.
-7. **On the Allow screen,** check the "Signed in as" name, pick the smallest choice that does the job, and **tick the memory boxes**, the same ones as on their AI With Me account (Part 2). Then **Allow**.
-8. **Check again.** Call `ai-with-me/site-info`. It should name the right person, and the memory tools should be listed. Then do Part 5.
+2. **End the old connection.** How depends on the AI With Me version you read in Part 1 (`version` in `ai-catalog.json`).
+   - **0.4.7 or newer:** in WordPress, the **AI With Me** menu, then **Your AI apps**. On that app's row they press **Reconnect** (it may read "Reconnect to add …"). The page asks first, on the page itself: "This ends this … connection." They confirm. Only the person the app acts as can do this; anyone else sees "only <name> can".
+   - **0.4.6 or older:** the "Reconnect to add …" link there only opens the **Connect an AI app** tab, with no Allow screen and no memory box, so don't use it. The role cards on that tab (**Drafts only**, **Author**, **Editor**, **Administrator**) only set where the Allow screen starts, and grant nothing. Instead they press **Disconnect** on the app's row, and remove the old custom connector for the site in this app too.
+3. **Sign in to WordPress as the right person first.** If this browser is signed in as someone else, they sign out, or press **Not you?** when the Allow screen appears.
+4. **Connect again.** On 0.4.7 or newer, they just use AI With Me in this app, and it asks them to sign in. If it doesn't ask, or on 0.4.6 or older, they add a custom connector with the site's address from Part 1 (ending `/wp-json/ai-with-me/v1/mcp`), as in Part 3.
+5. **On the Allow screen,** check the "Signed in as" name, pick the smallest choice that does the job, and **tick the memory boxes**, the same ones as on their AI With Me account (Part 2). Then **Allow**.
+6. **Check again.** Call `ai-with-me/site-info`. It should name the right person, and the memory tools should be listed. Then do Part 5.
 
 ## If something goes wrong
 
