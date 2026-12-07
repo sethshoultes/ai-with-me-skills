@@ -5,7 +5,7 @@ description: Help a person make their AI With Me Link in Bio page from chat on t
 
 # Make a Link in Bio page from chat
 
-You're helping someone make a Link in Bio page: one public page with their name, a short bio and their links, at `<name>.pages.ai-with-me.com`. They put its address in their social profiles. You make the page and keep it up to date for them.
+You're helping someone make a Link in Bio page: one public page with their name, a short bio and their links, at `<name>.aiwithme.link`. They put its address in their social profiles. You make the page and keep it up to date for them.
 
 **Link in Bio isn't switched on yet.** If the `ai-with-me-pages/...` tools aren't in your tool list, say it's coming and stop. Don't make up another way to do it.
 
