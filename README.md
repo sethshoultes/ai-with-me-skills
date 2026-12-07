@@ -59,11 +59,13 @@ A plugin, `ai-with-me-memory-saver`. While it's on, it offers once per conversat
 approval_mode = "prompt"
 ```
 
-Use the save tool's name as your server lists it: `ai-with-me-memory/save` on mcp.ai-with-me.com, `ai-with-me-memory-save` on a WordPress site. Codex reads a tool's own `approval_mode` first, then the server's `default_tools_approval_mode`, and only remembers a "for this session" approval in `auto` mode. (Checked in Codex's source; live check pending.)
+Use the save tool's name as your server lists it: `ai-with-me-memory/save` on mcp.ai-with-me.com, `ai-with-me-memory-save` on a WordPress site. With it, Codex shows the note's text, topics and level and offers only Allow or Cancel, every time. Without it, Codex also offers "Allow for this session" and "Always allow", and after either one it saves without asking. Set it in `config.toml`: the same setting passed as `-c` on the command line didn't take effect when we tried it.
 
 ### Cursor
 
-Add this repository as a plugin marketplace in Cursor, then install "AI With Me memory-saver". Cursor asks before it runs an MCP tool that isn't on its allow list, so don't add the save tool to the allow list. Turn the plugin off in Cursor's plugin settings.
+Add this repository as a plugin marketplace in Cursor, then install "AI With Me memory-saver". Cursor asks before it runs an MCP tool that isn't on its allow list, and shows the note in full. Never pick "Allowlist MCP Tool" for the save tool: Cursor would stop asking. Turn the plugin off in Cursor's plugin settings.
+
+**In the Cursor CLI (`cursor-agent`) the offer doesn't appear,** because the CLI doesn't run stop hooks. The secret check and Cursor's ask still apply there. To save a note, ask for it ("remember this").
 
 ### How it's built and tested
 
