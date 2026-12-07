@@ -58,9 +58,9 @@ The page stays up for 30 days after their plan ends, and AI With Me emails them 
 
 ## Moving the page to their own site
 
-The page is theirs. AI With Me plans a **Download my page** button on the account page, giving the page as HTML and as JSON. **It isn't there yet.** Don't promise a date.
+The page is theirs. On their account page, under **AI apps**, they can download it as HTML (to rehost, with no Report link) or as JSON (its words and links as data). It works whatever state the page is in, offline included, until the page is deleted.
 
-Once they have the HTML file, the page can live on a site of their own:
+With the HTML file, the page can live on a site of their own:
 
 - **GitHub Pages:** follow the `ai-with-me-setup-github-pages` skill, and use their downloaded file as the `index.html`.
 - **Cloudflare Pages:** follow the `ai-with-me-setup-cloudflare-pages` skill, and put their downloaded file in the folder they drag in, named `index.html`.
