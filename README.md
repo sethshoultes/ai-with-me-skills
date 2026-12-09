@@ -91,6 +91,14 @@ For someone connected to their WordPress site: the work itself, done in chat and
 |---|---|---|
 | Write a blog post | `writing/ai-with-me-blog-writer/` | A brief, research from pages it opened, a draft in their voice, an edit, a fact-check that opens every cited link, a scored review, then a draft on their site with its edit and preview links. It adds no label about who wrote the post. |
 
+## Team skills
+
+For a site with team memory switched on (the Memory add-on), so each job makes the next one faster.
+
+| Skill | Folder | What it does |
+|---|---|---|
+| Promote a repeat | `team/ai-with-me-promote-a-repeat/` | Finds a job the person has done three or more times in their notes, drafts its steps as a team skill, and proposes it on their yes. It serves no one until an approver approves it on the Memory tab. |
+
 ## Craft packs
 
 Ways of working, each named for its craft, that any of the skills can use when the person asks for one. The person's own voice is always the default. No craft carries a real person's name or copies anyone's lines.
