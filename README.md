@@ -91,6 +91,26 @@ For someone connected to their WordPress site: the work itself, done in chat and
 |---|---|---|
 | Write a blog post | `writing/ai-with-me-blog-writer/` | A brief, research from pages it opened, a draft in their voice, an edit, a fact-check that opens every cited link, a scored review, then a draft on their site with its edit and preview links. It adds no label about who wrote the post. |
 
+## Craft packs
+
+Ways of working, each named for its craft, that any of the skills can use when the person asks for one. The person's own voice is always the default. No craft carries a real person's name or copies anyone's lines.
+
+| Pack | Folder | Crafts |
+|---|---|---|
+| Writing | `crafts/ai-with-me-craft-writing/` | 16, from The Spare Stylist to The Scene Card Interview |
+| Publishing | `crafts/ai-with-me-craft-publishing/` | 8, covers, packaging and editorial direction |
+| Marketing | `crafts/ai-with-me-craft-marketing/` | 8, including The Ad Man for headlines |
+| Design | `crafts/ai-with-me-craft-design/` | 9, product, usability, charts, icons and identity |
+| Teaching | `crafts/ai-with-me-craft-teaching/` | 3, explaining and building understanding step by step |
+| Film | `crafts/ai-with-me-craft-film/` | 12, shots, suspense, sound, editing and score |
+| Research | `crafts/ai-with-me-craft-research/` | 9, science writing and reporting (not academic advice) |
+| Engineering | `crafts/ai-with-me-craft-engineering/` | 9, design reviews, performance, types and refactoring |
+| Operations | `crafts/ai-with-me-craft-operations/` | 9, metrics, waste, teams and supply |
+| Counsel | `crafts/ai-with-me-craft-counsel/` | 9, ways of reasoning about rules (not legal advice) |
+| Leadership | `crafts/ai-with-me-craft-leadership/` | 14, strategy, creative direction and running a team |
+
+The blog writer offers these crafts for its voice, edit and headline passes.
+
 ## Connecting to a WordPress site
 
 You need AI With Me active on a site with a public https address. Its connection address is in WordPress: open the AI With Me menu, pick the app under Connect an AI app, and press Copy address. It ends in `/wp-json/ai-with-me/v1/mcp`.

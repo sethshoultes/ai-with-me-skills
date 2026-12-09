@@ -41,24 +41,24 @@ Open each page yourself, and for each fact the post could use, copy one sentence
 
 ## 4. The voice
 
-The post goes out in the person's name, so by default it's written in **their** voice: the one you read in step 1. If they want a different register, offer two or three from this list and let them pick:
+The post goes out in the person's name, so by default it's written in **their** voice: the one you read in step 1. If they want a different voice, offer two or three crafts from the craft packs (`ai-with-me-craft-writing` and the others) and let them pick. These fit most posts:
 
-| Register | Good for |
+| Craft | Good for |
 |:--|:--|
-| Warm storyteller, in the spirit of Maya Angelou | Stories that connect: warm, rhythmic, dignified |
-| Cool observer, in the spirit of Joan Didion | Essays and reported pieces with specific scenes and facts |
-| Spare and exact, in the spirit of Hemingway | Short posts where what's left out carries the weight |
-| Plain and clear, in the spirit of Orwell | Cutting jargon, and arguments that want to be believed |
-| Patient explainer, in the spirit of John McPhee | Making a complicated subject clear in long form |
-| Paced and direct, in the spirit of Stephen King | Voice-driven posts with momentum and no fuss |
+| The Warm Copywriter | Stories that connect: warm, rhythmic, dignified |
+| The Cool Observer | Essays and reported pieces with specific scenes and facts |
+| The Spare Stylist | Short posts where what's left out carries the weight |
+| The Jargon Cutter | Plain arguments that want to be believed |
+| The Shape-First Planner | Making a complicated subject clear in long form |
+| The Readable Storyteller | Voice-driven posts with momentum and no fuss |
 
-A register sets the sound, never the facts, and it never overrides the writing rules below. Never copy any writer's own lines.
+If a craft pack is installed, follow that craft's own section; if not, work from the line above. A craft sets the sound, never the facts, and it never overrides the writing rules below. Never copy any writer's own lines.
 
 ## 5. Draft
 
 Write a title, a one-line excerpt and the body, in Markdown.
 
-- **Title:** a sentence a person would say, 120 characters or fewer, not a label. It promises only what the research answers.
+- **Title:** a sentence a person would say, 120 characters or fewer, not a label. It promises only what the research answers. For a headline pass, offer The Ad Man (a headline that carries a promise and earns the click) or The One-Claim Seller (one clear benefit, said once) from `ai-with-me-craft-marketing`: write three titles in that craft and let the person pick. A headline craft never promises more than the research holds.
 - **Excerpt:** one line, 155 characters or fewer, no closing period.
 - **Body:** prose paragraphs, at least a few hundred words unless the person asked for short. Open with the answer to the title in the first sentence. Then why, then what to do. No wind-up and no history first.
 
@@ -78,7 +78,7 @@ The writing rules, for the draft and every pass after it:
 
 ## 6. Edit: take things out
 
-Read it again as a second reader whose only job is to cut. Don't rewrite or add. Cut:
+Read it again as a second reader whose only job is to cut. Don't rewrite or add. If the person picked an editing craft, cut the way it cuts: The Spare Stylist (cut to the bone) or The Jargon Cutter (clear out insider words) from `ai-with-me-craft-writing`. Cut:
 
 - hedges that soften a true statement without adding nuance, and qualifiers that add nothing (very, really, quite, fairly, somewhat, pretty, just, simply);
 - a sentence that repeats the one before it, or a closing line that restates a section's first line;
