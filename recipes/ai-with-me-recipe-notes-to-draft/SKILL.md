@@ -78,9 +78,9 @@ AI With Me, from [tools/ai-with-me.tools.json](https://github.com/sethshoultes/a
 - `ai-with-me/get-settings` (settings feature, read only): Lists the AI With Me settings this app may change: core's own features, each with whether it is on and whether this app can change it.
 - `ai-with-me/update-setting` (settings feature): Switches one of AI With Me's own features off, by its id from get-settings (for example feature:images) and value false.
 
-AI With Me Memory (an add-on, only when it is installed), from [tools/memory.tools.json](https://github.com/sethshoultes/ai-with-me-memory/blob/940d3b63fb1f49dca8c10ec4b7ce5eb7cfe8315e/tools/memory.tools.json):
+AI With Me Memory (an add-on, only when it is installed), from [tools/memory.tools.json](https://github.com/sethshoultes/ai-with-me-memory/blob/549880952cfedd8ad6703bc719dceb98d2b4111f/tools/memory.tools.json):
 
 - `ai-with-me-memory/save` (memory feature): Saves a new note for the signed-in person, so you can find it again in a later conversation.
-- `ai-with-me-memory/recall` (memory feature, read only): Finds the signed-in person's own notes, newest first.
+- `ai-with-me-memory/recall` (memory feature, read only): Finds the signed-in person's own notes that this app may see (its levels), newest first.
 - `ai-with-me-memory/forget` (memory feature): Permanently deletes one of the signed-in person's own notes, by its id from save or recall.
 <!-- ai-with-me:end -->
