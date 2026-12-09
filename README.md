@@ -106,7 +106,7 @@ Ways of working, each named for its craft, that any of the skills can use when t
 | Research | `crafts/ai-with-me-craft-research/` | 9, science writing and reporting (not academic advice) |
 | Engineering | `crafts/ai-with-me-craft-engineering/` | 9, design reviews, performance, types and refactoring |
 | Operations | `crafts/ai-with-me-craft-operations/` | 9, metrics, waste, teams and supply |
-| Counsel | `crafts/ai-with-me-craft-counsel/` | 9, ways of reasoning about rules (not legal advice) |
+| Counsel | `crafts/ai-with-me-craft-counsel/` | 9 ways of reasoning about rules (not legal advice) |
 | Leadership | `crafts/ai-with-me-craft-leadership/` | 14, strategy, creative direction and running a team |
 
 The blog writer offers these crafts for its voice, edit and headline passes.
