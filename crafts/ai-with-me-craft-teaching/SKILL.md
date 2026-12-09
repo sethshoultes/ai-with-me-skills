@@ -91,7 +91,7 @@ Ask for one in plain words: "use The Phenomenon-First Explainer on this paragrap
 
 ## The tools
 
-AI With Me, from [tools/ai-with-me.tools.json](https://github.com/sethshoultes/ai-with-me/blob/0e8360687749bec24bb56449902aa08e082459a4/tools/ai-with-me.tools.json):
+AI With Me, from [tools/ai-with-me.tools.json](https://github.com/sethshoultes/ai-with-me/blob/95020e3e960280b470306ae06931f0f10946cc11/tools/ai-with-me.tools.json):
 
 - `ai-with-me/site-info` (read feature, read only): Returns the site name, description, address, time zone, language, its categories, its 100 most used tags, who you are signed in as, and this plugin's version, feature contract version and switched-on features.
 - `ai-with-me/list-posts` (read feature, read only): Lists posts you may read, newest first, without their content.
@@ -101,7 +101,9 @@ AI With Me, from [tools/ai-with-me.tools.json](https://github.com/sethshoultes/a
 - `ai-with-me/set-terms` (terms feature): Replaces the categories and tags of a draft or pending post, by name.
 - `ai-with-me/add-image` (images feature): Adds one image (JPEG, PNG, GIF or WebP, at most 10 MB) to the Media Library, from a public https link to the image itself or as base64 with a filename.
 - `ai-with-me/publish-post` (publish feature): Publishes a draft or pending post by the person you sign in as, or with at (UTC, Y-m-d H:i:s, at least 2 minutes ahead) schedules it.
-- `ai-with-me/unpublish-post` (publish feature): Moves a live or scheduled post that this app published back to draft.
+- `ai-with-me/unpublish-post` (publish feature): Moves a live or scheduled post that this app published in the last 30 days back to draft.
+- `ai-with-me/get-settings` (settings feature, read only): Lists the AI With Me settings this app may change: core's own features, each with whether it is on and whether this app can change it.
+- `ai-with-me/update-setting` (settings feature): Switches one of AI With Me's own features off, by its id from get-settings (for example feature:images) and value false.
 
 AI With Me Memory (an add-on, only when it is installed), from [tools/memory.tools.json](https://github.com/sethshoultes/ai-with-me-memory/blob/940d3b63fb1f49dca8c10ec4b7ce5eb7cfe8315e/tools/memory.tools.json):
 

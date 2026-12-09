@@ -91,6 +91,26 @@ For someone connected to their WordPress site: the work itself, done in chat and
 |---|---|---|
 | Write a blog post | `writing/ai-with-me-blog-writer/` | A brief, research from pages it opened, a draft in their voice, an edit, a fact-check that opens every cited link, a scored review, then a draft on their site with its edit and preview links. It adds no label about who wrote the post. |
 
+## Recipes
+
+One small job each, done in chat. Each starts by reading the site, and a recipe that writes leaves a draft with its edit and preview links.
+
+| Recipe | Folder | What it does |
+|---|---|---|
+| Notes into a draft post | `recipes/ai-with-me-recipe-notes-to-draft/` | Turns pasted or saved notes into a post in the site's voice, using only what the notes say, and saves it as a draft. |
+| Freshen an old post | `recipes/ai-with-me-recipe-freshen-a-post/` | Finds what has gone out of date in an older post, checks each change against a page it opened, and writes the update as a new draft. The live post is never touched. |
+| Find what I haven't written about | `recipes/ai-with-me-recipe-find-gaps/` | Reads what the site has posted and suggests five topics it hasn't covered, each with the reader's question. It writes and changes nothing. |
+| Fact-check a draft | `recipes/ai-with-me-recipe-fact-check/` | Opens the page each claim rests on, copies the sentence that backs it, and marks each claim supported, not supported or unchecked. It changes nothing in the post. |
+| A weekly recap from memory | `recipes/ai-with-me-recipe-weekly-recap/` | Gathers the notes saved in the last seven days and writes a short recap, as a draft post or a note. Needs the Memory add-on, and stops politely without it. |
+
+## Playbooks
+
+A sequence of recipes for a bigger job.
+
+| Playbook | Folder | What it does |
+|---|---|---|
+| One idea, a week of posts | `playbooks/ai-with-me-playbook-week-of-posts/` | Checks what the site covers, plans up to five posts from one idea, writes and fact-checks each, and leaves them as drafts with a suggested day. It schedules them only if publishing is on for the app and the person asks. Nothing goes live now. |
+
 ## Team skills
 
 For a site with team memory switched on (the Memory add-on), so each job makes the next one faster.
