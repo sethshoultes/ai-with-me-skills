@@ -69,7 +69,7 @@ Add this repository as a plugin marketplace in Cursor, then install "AI With Me 
 
 ### How it's built and tested
 
-The three plugins run the same hook scripts. `claude-code-memory-saver/hooks/` is the source, and `python3 bin/build.py` copies them into the Codex and Cursor folders (`--check` fails when a copy differs). The hook tests run with `sh tests/memory-saver.sh`. The secret list is a copy of the cloud's (`src/lib/secrets.ts`): `python3 tests/secret_prefixes_sync.py` fails when a prefix there is missing here, or when a plugin's copy differs.
+The three plugins run the same hook scripts. `claude-code-memory-saver/hooks/` is the source, and `python3 bin/build.py` copies them into the Codex and Cursor folders (`--check` fails when a copy differs). The hook tests run with `sh tests/memory-saver.sh`. The secret list is a copy of the cloud's (`src/lib/secrets.ts`): `python3 tests/secret_prefixes_sync.py` fails when a prefix there is missing here, or when a plugin's copy differs. The jobs skill's tool names are checked the same way against the cloud's `tools/jobs.tools.json`: `python3 tests/jobs_tools_sync.py`.
 
 ## Setup skills
 
@@ -82,6 +82,7 @@ For someone who isn't technical: build a site, and give them one AI With Me memo
 | Move between a static site and WordPress | `setup/ai-with-me-setup-static-and-wordpress/` | Either way round: the WordPress site for posts and drafts, the account for memory, and proof the memory follows them |
 | Connect an AI to a WordPress site | `setup/ai-with-me-setup-agent-connection/` | Reads the site's published files, sets up AI With Me memory first, connects the app, and walks through Agent sign-in for an AI agent with its own inbox |
 | Make a Link in Bio page | `setup/ai-with-me-setup-link-in-bio/` | A public page of their links from chat with the pages tools, a note copied only on their yes, and moving the page to their own site later (not switched on yet) |
+| Set up a reminder by email | `setup/ai-with-me-schedule-jobs/` | A reminder made from chat with the jobs tools, only when asked: the server's sentence read back word for word and made on a yes; list, pause, resume and delete with the person told each time |
 
 ## Writing skills
 
