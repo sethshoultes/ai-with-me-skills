@@ -83,6 +83,14 @@ For someone who isn't technical: build a site, and give them one AI With Me memo
 | Connect an AI to a WordPress site | `setup/ai-with-me-setup-agent-connection/` | Reads the site's published files, sets up AI With Me memory first, connects the app, and walks through Agent sign-in for an AI agent with its own inbox |
 | Make a Link in Bio page | `setup/ai-with-me-setup-link-in-bio/` | A public page of their links from chat with the pages tools, a note copied only on their yes, and moving the page to their own site later (not switched on yet) |
 
+## Writing skills
+
+For someone connected to their WordPress site: the work itself, done in chat and left on their site as a draft.
+
+| Skill | Folder | What it does |
+|---|---|---|
+| Write a blog post | `writing/ai-with-me-blog-writer/` | A brief, research from pages it opened, a draft in their voice, an edit, a fact-check that opens every cited link, a scored review, then a draft on their site with its edit and preview links. It adds no label about who wrote the post. |
+
 ## Connecting to a WordPress site
 
 You need AI With Me active on a site with a public https address. Its connection address is in WordPress: open the AI With Me menu, pick the app under Connect an AI app, and press Copy address. It ends in `/wp-json/ai-with-me/v1/mcp`.
