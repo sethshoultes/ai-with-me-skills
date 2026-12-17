@@ -62,7 +62,7 @@ Skip this unless they run an **AI agent**: a program that works on its own, open
 
 ## Part 6: reconnecting an app that's already been connected
 
-Use this when the site's connection is there but doesn't work right: it has no memory tools, it's missing new tools, or it acts as the wrong person. Reconnect fixes all three, and their notes stay.
+Use this when the site's connection is there but doesn't work right: it has no memory tools, it's missing new tools, it acts as the wrong person, or it stopped because the app went 30 days without using it. Reconnect fixes all four, and their notes stay.
 
 1. **Check who the connection acts as.** If the site's tools still answer, call `ai-with-me/site-info` and read "signed in as" back to them. A connection acts as whoever was signed in to WordPress when it was made, and only that person can widen what it does.
 2. **Press Reconnect.** In WordPress, the **AI With Me** menu, then **Your AI apps**: each of their own rows has **Reconnect**, or **Reconnect to add …** when it's missing tools. It opens a question on the page; pressing the button inside it ends that connection. Only the person the connection acts as can press it. Anyone else sees "Connected by <name>. Only <name> can reconnect it." on that row. An administrator can press **Disconnect** there instead, and go on.
@@ -77,6 +77,7 @@ Use this when the site's connection is there but doesn't work right: it has no m
 - **A note saved in one app isn't found in another:** the two apps were given different boxes on the Allow screen. They change them at https://mcp.ai-with-me.com/account, under AI apps.
 - **The agent's link never arrives:** on the Agent sign-in page, **Send a test** checks the site can send mail at all, and the page warns if its scheduled tasks aren't running.
 - **"This link has expired":** links work for 15 minutes. The agent asks for a new one.
+- **The site's tools stop answering, and its row says "Stopped working on <day>":** the app went 30 days without using AI With Me, so its connection stopped. Their notes are safe. Do Part 6 from step 2. In the week before, the row says "Stops working on <day> unless <app> is used before then" and the person gets an email; using the app before that day keeps it.
 
 <!-- ai-with-me:start (bin/build.py writes this block) -->
 ## Once you are connected
