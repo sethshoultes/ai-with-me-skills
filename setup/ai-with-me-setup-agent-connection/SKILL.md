@@ -74,7 +74,7 @@ Use this when the site's connection is there but doesn't work right: it has no m
 
 - **The app waits forever after they paste the site's address:** that's the blocked hidden files from Part 1. Site Health names the fix.
 - **"Not you?" shows someone else:** they're signed in to WordPress as another user in this browser. They press **Not you?** and sign in as themselves.
-- **A note saved in one app isn't found in another:** the two apps were given different boxes on the Allow screen. They change them at https://mcp.ai-with-me.com/account, under AI apps.
+- **A note saved in one app isn't found in another:** the two apps were given different boxes on the Allow screen. They change them at https://mcp.ai-with-me.com/account, on Home, under Your AI apps.
 - **The agent's link never arrives:** on the Agent sign-in page, **Send a test** checks the site can send mail at all, and the page warns if its scheduled tasks aren't running.
 - **"This link has expired":** links work for 15 minutes. The agent asks for a new one.
 - **The site's tools stop answering, and its row says "Stopped working on <day>":** the app went 30 days without using AI With Me, so its connection stopped. Their notes are safe. Do Part 6 from step 2. In the week before, the row says "Stops working on <day> unless <app> is used before then" and the person gets an email; using the app before that day keeps it.

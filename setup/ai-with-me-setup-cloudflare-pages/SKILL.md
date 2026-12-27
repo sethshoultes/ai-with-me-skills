@@ -52,7 +52,7 @@ In their site folder they make a folder named `.well-known`, and save the text o
 
 - **The site shows a 404 or a blank page:** check that the file is called exactly `index.html` and sits at the top of the folder they dragged in, not inside another folder.
 - **The page shows code instead of a web page:** the file was saved as `.txt` or as rich text. Save it again as plain text named `index.html`.
-- **A note saved in one app isn't found in another:** the two apps were given different boxes on the Allow screen. They can change them on their account page at https://mcp.ai-with-me.com/account, under AI apps.
+- **A note saved in one app isn't found in another:** the two apps were given different boxes on the Allow screen. They can change them on their account page at https://mcp.ai-with-me.com/account, on Home, under Your AI apps.
 
 The section below is shared by every AI With Me skill and is written for a WordPress site. Connected to `https://mcp.ai-with-me.com`, you have only the memory tools (`ai-with-me-memory/save`, `recall` and `forget`). The rest of it applies once the person also connects a WordPress site.
 

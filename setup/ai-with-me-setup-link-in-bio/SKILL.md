@@ -17,7 +17,7 @@ Go one step at a time. Say what you're about to put on the page before you do it
 
 1. **Their plan.** Pages come with the $10 and $20 plans. On another plan the tools say so. Then tell them, and don't push them to upgrade.
 2. **This app is connected** to AI With Me at `https://mcp.ai-with-me.com`. If it isn't, use the setup skill for their kind of site first.
-3. **Link in Bio is on for this app.** On their account page, under **AI apps**, they press **Turn on Link in Bio for <this app>**. Only the apps they turn it on for can change and publish their page.
+3. **Link in Bio is on for this app.** On their account page, on **Home** under **Your AI apps**, they press **Turn on Link in Bio for <this app>**. Only the apps they turn it on for can change and publish their page.
 
 ## Part 1: make the page
 
@@ -25,7 +25,7 @@ Go one step at a time. Say what you're about to put on the page before you do it
 2. **The name.** It's the address, so ask what they want. It's 3 to 30 lowercase letters, numbers and single hyphens. Names that look like a bank, a big brand or AI With Me are refused; if one is, suggest another. A page renames at most 3 times in 30 days.
 3. **Set it up.** Call `ai-with-me-pages/set` with the name, a title (up to 60 characters), a picture and a look. A bio (up to 280 characters) is optional. The picture is their initials on a colour, or one emoji. The look is plain, paper, night, garden or ocean. Offer two or three choices rather than the whole list.
 4. **Add the links.** For each one, call `ai-with-me-pages/add_item` with a label (up to 60 characters) and an https address. Read each one back to them first. Up to 30 items. To take one off, call `ai-with-me-pages/remove_item` with its place in the list (the first is 1).
-5. **Let them look.** They can preview the page on their account page, next to the Link in Bio switch.
+5. **Let them look.** They can preview the page on their account page, on **Home** under **Your Link in Bio page**.
 6. **Publish.** Call `ai-with-me-pages/publish` when they say it's ready. AI With Me emails them on every publish, with a link to take the page offline.
 
 ## Part 2: what waits for a person
@@ -58,7 +58,7 @@ The page stays up for 30 days after their plan ends, and AI With Me emails them 
 
 ## Moving the page to their own site
 
-The page is theirs. On their account page, under **AI apps**, they can download it as HTML (to rehost, with no Report link) or as JSON (its words and links as data). It works whatever state the page is in, offline included, until the page is deleted.
+The page is theirs. On their account page, on **Home** under **Your Link in Bio page**, they can download it as HTML (to rehost, with no Report link) or as JSON (its words and links as data). It works whatever state the page is in, offline included, until the page is deleted.
 
 With the HTML file, the page can live on a site of their own:
 

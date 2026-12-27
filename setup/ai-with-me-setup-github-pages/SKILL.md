@@ -52,7 +52,7 @@ In the site repository they press **Add file**, then **Create new file**, and ty
 
 - **The site shows a 404 after 10 minutes:** check that `index.html` is at the top of the repository, not in a folder, and that Pages is set to `main` and `/ (root)`.
 - **The github.io address sends them to a different web address:** their GitHub account has its own address set for Pages, so the site appears there instead. If that address shows a 404, it's hosted somewhere other than GitHub, and this site can't appear on it. Building on Cloudflare Pages avoids that.
-- **A note saved in one app isn't found in another:** the two apps were given different boxes on the Allow screen. They can change them on their account page at https://mcp.ai-with-me.com/account, under AI apps.
+- **A note saved in one app isn't found in another:** the two apps were given different boxes on the Allow screen. They can change them on their account page at https://mcp.ai-with-me.com/account, on Home, under Your AI apps.
 
 The section below is shared by every AI With Me skill and is written for a WordPress site. Connected to `https://mcp.ai-with-me.com`, you have only the memory tools (`ai-with-me-memory/save`, `recall` and `forget`). The rest of it applies once the person also connects a WordPress site.
 
