@@ -49,7 +49,7 @@ They already use AI With Me on WordPress, and want a simple page on GitHub Pages
 - **Two connections, two jobs.** `https://mcp.ai-with-me.com` is their memory. Their WordPress address is for posts and drafts on that site. If both offer `ai-with-me-memory` tools because the Memory add-on is on, use the account's for anything that should follow them, and say which one you used.
 - **The WordPress Memory add-on and the account can't share notes yet.** Each refuses a notes repository the other has claimed, and moving notes between them isn't built. When it is, this skill will say how.
 - **If AI With Me won't activate on a multisite network:** it works on a single WordPress site only. They can tell they're on a network if there's a **My Sites** menu at the top of WordPress. A single site in its own install works.
-- **If a note saved in one app isn't found in another,** the two apps were given different boxes on the Allow screen. They can change them at https://mcp.ai-with-me.com/account, under AI apps.
+- **If a note saved in one app isn't found in another,** the two apps were given different boxes on the Allow screen. They can change them at https://mcp.ai-with-me.com/account, on Home, under Your AI apps.
 
 The section below is shared by every AI With Me skill and is written for a WordPress site. It applies to the WordPress connection. Through `https://mcp.ai-with-me.com` you have only the memory tools.
 
